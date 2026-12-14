@@ -3,1094 +3,2719 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orlando Theme Park Trip Planner — January 16–23, 2027</title>
-
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Orlando 2027 Trip Planner • Jan 16–23</title>
   <style>
-    /* Smooth transitions and print-friendly overrides */
+    /* ==================== CSS VARIABLES & RESET ==================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --navy: #1e3a8a;
+      --navy-dark: #0f1f4a;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --indigo: #4f46e5;
+      --indigo-light: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --rose: #e11d48;
+      --rose-light: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      min-height: 100vh;
     }
 
-    .accordion-content {
-      transition: max-height 0.3s ease, opacity 0.25s ease;
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
     }
 
-    /* Toast notification animation */
-    @keyframes slideUpFade {
-      from { opacity: 0; transform: translateY(12px); }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== STICKY TOP NAV ==================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(15, 31, 74, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 64px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+      flex-shrink: 0;
+    }
+
+    .primary-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .primary-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      transition: all 0.16s ease;
+    }
+
+    .primary-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .primary-tab-btn.active {
+      background: #ffffff;
+      color: var(--navy-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tab-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .btn-print-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .btn-print-nav:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* ==================== LAYOUT & CARDS ==================== */
+    .tab-panel {
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .toast-enter {
-      animation: slideUpFade 0.25s ease-out forwards;
+
+    .main-stack {
+      padding: 26px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
     }
 
-    /* Print-friendly styles */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==================== HERO BANNER ==================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--blue) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-md);
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fde68a;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-hero-primary {
+      background: #fbbf24;
+      color: var(--navy-dark);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-hero-primary:hover {
+      background: #f59e0b;
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* ==================== COLLAPSIBLE PARTY DRAWER ==================== */
+    .drawer-card {
+      overflow: hidden;
+    }
+
+    .drawer-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      text-align: left;
+      background: #ffffff;
+      transition: background 0.15s ease;
+    }
+
+    .drawer-toggle:hover {
+      background: #f8fafc;
+    }
+
+    .drawer-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .drawer-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .drawer-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .party-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .crew-box {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .crew-box.thrill { background: var(--amber-light); border-color: var(--amber-border); }
+    .crew-box.gentle { background: var(--teal-light); border-color: var(--teal-border); }
+    .crew-box.adults { background: var(--blue-light); border-color: var(--blue-border); }
+
+    .crew-box h3 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .crew-box.thrill h3 { color: #b45309; }
+    .crew-box.gentle h3 { color: #0f766e; }
+    .crew-box.adults h3 { color: #1d4ed8; }
+
+    .crew-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-body);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ==================== LIVE SUNDAY TOGGLE BAR ==================== */
+    .sunday-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 18px;
+      background: linear-gradient(to right, #eff6ff, #f5f3ff);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+    }
+
+    .sunday-bar-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .sunday-bar-info span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== SHARED CONTROLS & BADGES ==================== */
+    .section-header {
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .pill-btn {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+
+    .badge-blue { background: var(--blue-light); color: #1d4ed8; border-color: var(--blue-border); }
+    .badge-indigo { background: var(--indigo-light); color: #4338ca; border-color: var(--indigo-border); }
+    .badge-purple { background: var(--purple-light); color: #6d28d9; border-color: var(--purple-border); }
+    .badge-emerald { background: var(--emerald-light); color: #047857; border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-light); color: #b45309; border-color: var(--amber-border); }
+    .badge-rose { background: var(--rose-light); color: #be123c; border-color: var(--rose-border); }
+    .badge-teal { background: var(--teal-light); color: #0f766e; border-color: var(--teal-border); }
+    .badge-slate { background: var(--bg-subtle); color: #475569; border-color: var(--border-strong); }
+
+    /* ==================== SCHEDULE CARDS ==================== */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .day-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .day-card.type-park { border-left: 5px solid var(--blue); }
+    .day-card.type-mk { border-left: 5px solid var(--indigo); }
+    .day-card.type-epcot { border-left: 5px solid var(--teal); }
+    .day-card.type-rest { border-left: 5px solid var(--emerald); }
+    .day-card.type-travel { border-left: 5px solid #94a3b8; }
+
+    .day-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    .day-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .date-box {
+      min-width: 72px;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .date-box .dow {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .date-box .dt {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .day-title-group h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .day-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .day-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rationale-box {
+      margin-top: 13px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .rationale-box strong {
+      color: var(--navy);
+    }
+
+    .split-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-box {
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.83rem;
+      border: 1px solid var(--border);
+    }
+
+    .mini-box.whole { background: #f8fafc; border-color: var(--border-strong); }
+    .mini-box.thrill { background: var(--amber-light); border-color: var(--amber-border); }
+    .mini-box.gentle { background: var(--teal-light); border-color: var(--teal-border); }
+
+    .mini-box-label {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .mini-box.whole .mini-box-label { color: var(--navy); }
+    .mini-box.thrill .mini-box-label { color: #b45309; }
+    .mini-box.gentle .mini-box-label { color: #0f766e; }
+
+    .btn-day-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-day-link.primary {
+      background: var(--indigo);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-day-link.primary:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .btn-day-link.teal {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-day-link.teal:hover {
+      background: #0f766e;
+      transform: translateY(-1px);
+    }
+
+    .btn-day-link.subtle {
+      background: var(--blue-light);
+      color: var(--navy);
+      border: 1px solid var(--blue-border);
+    }
+
+    .btn-day-link.subtle:hover {
+      background: #dbeafe;
+    }
+
+    /* ==================== CROWD RADAR TABLE ==================== */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    table.radar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 650px;
+    }
+
+    .radar-table th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .radar-table td {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .radar-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* ==================== OPEN DECISIONS SANDBOX ==================== */
+    .sandbox-card {
+      padding: 22px;
+    }
+
+    .decisions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .decision-group {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+    }
+
+    .decision-group h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .radio-card:hover { border-color: var(--blue-border); }
+    .radio-card.selected { border-color: var(--blue); background: var(--blue-light); }
+
+    .radio-card input {
+      margin-top: 3px;
+      accent-color: var(--blue);
+    }
+
+    .radio-title {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .radio-desc {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .sandbox-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue);
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--emerald);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.visible {
+      opacity: 1;
+    }
+
+    /* ==================== TAB 2: PER DAY SUB-TABS ==================== */
+    .day-selector-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .subtab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: left;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subtab-btn:hover {
+      border-color: var(--blue-border);
+      transform: translateY(-1px);
+    }
+
+    .subtab-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .subtab-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subtab-date {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .subtab-park {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* ==================== PARK DEEP-DIVE HEADERS & TIMELINE ==================== */
+    .park-header-card {
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .park-header-card.mk-theme {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, var(--navy) 100%);
+    }
+
+    .park-header-card.epcot-theme {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 52%, #4338ca 100%);
+    }
+
+    .park-header-card h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      margin: 8px 0 6px;
+    }
+
+    .park-header-card p {
+      color: #e0e7ff;
+      font-size: 0.92rem;
+    }
+
+    .alerts-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .alert-tile {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: #f8fafc;
+    }
+
+    .alert-tile strong {
+      display: block;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+
+    .park-body-card {
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .park-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active-ll { background: var(--indigo); color: #ffffff; box-shadow: var(--shadow-sm); }
+    .seg-btn.active-standby { background: var(--emerald); color: #ffffff; box-shadow: var(--shadow-sm); }
+
+    .blueprint-box {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--purple-border);
+      background: var(--purple-light);
+    }
+
+    .blueprint-box.standby-theme {
+      border-color: var(--emerald-border);
+      background: var(--emerald-light);
+    }
+
+    .blueprint-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .blueprint-header h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+
+    .blueprint-box.standby-theme .blueprint-header h3 {
+      color: #065f46;
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .bp-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .bp-item strong {
+      display: block;
+      color: var(--text-main);
+      margin: 2px 0 3px;
+      font-size: 0.86rem;
+    }
+
+    .bp-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .time-block {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .time-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .time-pill {
+      display: inline-block;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+    }
+
+    .time-pill.ll { background: var(--indigo-light); color: #3730a3; border-color: var(--indigo-border); }
+    .time-pill.standby { background: var(--emerald-light); color: #065f46; border-color: var(--emerald-border); }
+
+    .step-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .block-head h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .block-desc {
+      font-size: 0.86rem;
+      color: var(--text-body);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .split-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .split-card {
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border);
+    }
+
+    .split-card.thrill { background: var(--amber-light); border-color: var(--amber-border); }
+    .split-card.gentle { background: var(--teal-light); border-color: var(--teal-border); }
+
+    .split-card-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .split-card.thrill .split-card-title { color: #b45309; }
+    .split-card.gentle .split-card-title { color: #0f766e; }
+
+    /* Side-by-Side Comparison Strip */
+    .compare-strip {
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .compare-strip h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 580px;
+    }
+
+    .compare-table th {
+      background: var(--bg-subtle);
+      color: var(--navy);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .compare-table td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    /* ==================== READY TO PLAN CARDS ==================== */
+    .placeholder-card {
+      padding: 24px;
+    }
+
+    .placeholder-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .placeholder-banner h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .open-q-box {
+      margin-top: 16px;
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: #78350f;
+    }
+
+    .open-q-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #92400e;
+    }
+
+    .next-callout {
+      margin-top: 16px;
+      background: var(--indigo-light);
+      border: 1px dashed var(--indigo-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      font-size: 0.87rem;
+      color: #3730a3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .page-footer {
+      text-align: center;
+      padding: 22px 16px 36px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 720px) {
+      .time-block {
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
-      .no-print {
+      .time-col {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== PRINT STYLES ==================== */
+    @media print {
+      .no-print, .top-nav, .controls-bar, .park-controls-row, .sandbox-footer, .day-selector-bar {
         display: none !important;
       }
-      .print-expand {
-        display: block !important;
-        max-height: none !important;
-        opacity: 1 !important;
-      }
-      .day-card {
-        break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      header {
-        background: #0f172a !important;
+      body { background: #ffffff; color: #000000; }
+      .hero-banner, .park-header-card {
+        background: #1e3a8a !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+      .card, .day-card { box-shadow: none !important; break-inside: avoid; }
+      .day-body, .drawer-body { display: block !important; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-slate-900">
+<body>
 
-  <!-- ==================== HEADER & DASHBOARD ==================== -->
-  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white border-b-4 border-amber-400">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-semibold tracking-wide uppercase mb-3">
-            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
-            Two-Family Vacation Master Plan
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Orlando Theme Park Trip Planner
-          </h1>
-          <p class="mt-2 text-slate-300 text-sm sm:text-base flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span class="font-semibold text-amber-300">January 16 – 23, 2027</span>
-            <span class="text-slate-500">&bull;</span>
-            <span>Off-Site Airbnb (Minutes from Walt Disney World)</span>
-          </p>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-3 no-print">
-          <button
-            onclick="window.print()"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-medium text-white transition cursor-pointer"
-            title="Print or Save as PDF"
-          >
-            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
-            </svg>
-            Print Plan
-          </button>
-          <button
-            id="toggleAllBtn"
-            onclick="toggleAllDays()"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-semibold transition shadow-sm cursor-pointer"
-          >
-            Expand All Days
-          </button>
-        </div>
+  <!-- ==================== 1. STICKY TOP NAVIGATION BAR ==================== -->
+  <nav class="top-nav no-print" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <div class="nav-brand">
+        <span class="nav-dot"></span>
+        <span>Orlando 2027 Trip Planner &bull; Jan 16&ndash;23</span>
       </div>
 
-      <!-- Key Stats Bar -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
-        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Party</p>
-          <p class="mt-1 text-lg sm:text-xl font-bold text-white">9 Guests</p>
-          <p class="text-xs text-teal-300 mt-0.5">4 Adults &bull; 5 Kids (Ages 5–8)</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Park Days</p>
-          <p class="mt-1 text-lg sm:text-xl font-bold text-white">4 Park Days</p>
-          <p class="text-xs text-amber-300 mt-0.5">3 Disney &bull; 1 Universal</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Rest &amp; Travel</p>
-          <p class="mt-1 text-lg sm:text-xl font-bold text-white">2 Rest Days</p>
-          <p class="text-xs text-slate-300 mt-0.5">Mon &amp; Fri Off + Sat Travel Days</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
-          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Lodging Perks</p>
-          <p class="mt-1 text-lg sm:text-xl font-bold text-white">Off-Site Airbnb</p>
-          <p class="text-xs text-rose-300 mt-0.5">No Early Entry / Ext. Evening Hrs</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-
-    <!-- ==================== PARTY & HEIGHTS DRAWER ==================== -->
-    <section aria-labelledby="party-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <button
-        type="button"
-        id="partyDrawerBtn"
-        onclick="togglePartyDrawer()"
-        class="w-full flex items-center justify-between px-5 sm:px-6 py-4 text-left hover:bg-slate-50 transition cursor-pointer"
-        aria-expanded="false"
-      >
-        <div class="flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-          </span>
-          <div>
-            <h2 id="party-heading" class="text-base sm:text-lg font-bold text-slate-900">
-              Party Roster, Kids' Heights &amp; 2+2 Adult Split Strategy
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-500">
-              3 older kids clear all 48" limits &bull; 2 five-year-olds (43") prefer low-thrill rides
-            </p>
-          </div>
-        </div>
-        <span id="partyChevron" class="text-slate-400 transition-transform duration-200 ml-3">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </span>
-      </button>
-
-      <div id="partyDrawerContent" class="hidden print-expand border-t border-slate-100 px-5 sm:px-6 py-5 bg-slate-50/50">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Kids Height List -->
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Kids' Heights &amp; Ride Eligibility</h3>
-            <ul class="space-y-2.5 text-sm">
-              <li class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200">
-                <div>
-                  <span class="font-semibold text-slate-900">8-Year-Old Girl</span>
-                  <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 font-medium">57"</span>
-                </div>
-                <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Clears All Rides</span>
-              </li>
-              <li class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200">
-                <div>
-                  <span class="font-semibold text-slate-900">8-Year-Old Girl</span>
-                  <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 font-medium">57"</span>
-                </div>
-                <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Clears All Rides</span>
-              </li>
-              <li class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200">
-                <div>
-                  <span class="font-semibold text-slate-900">6-Year-Old Girl</span>
-                  <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 font-medium">53"</span>
-                </div>
-                <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Clears All Rides</span>
-              </li>
-              <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white p-3 rounded-xl border border-amber-200">
-                <div>
-                  <span class="font-semibold text-slate-900">5-Year-Old Boy</span>
-                  <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-medium">43"</span>
-                </div>
-                <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg">Low Thrill &bull; Companion &lt;48" at Univ.</span>
-              </li>
-              <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white p-3 rounded-xl border border-amber-200">
-                <div>
-                  <span class="font-semibold text-slate-900">5-Year-Old Girl</span>
-                  <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-medium">43"</span>
-                </div>
-                <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg">Low Thrill &bull; Companion &lt;48" at Univ.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- 2+2 Adult Split Strategy -->
-          <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
-                </svg>
-                The 2+2 Adult Split Strategy
-              </div>
-              <h3 class="text-lg font-bold mb-2">Keep Everyone Moving—No Waiting Outside</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                Because the 5-year-olds clear 38"–42" height minimums, <strong>thrill tolerance</strong>—not height—is the main filter. With 4 adults, split into two groups for <strong>~45-minute blocks</strong>:
-              </p>
-              <div class="space-y-2.5 text-sm">
-                <div class="bg-white/10 rounded-xl p-3 border border-white/10">
-                  <span class="font-semibold text-teal-300">Group A (2 Adults + 6yo &amp; 8yos):</span>
-                  <span class="text-slate-200"> Tackle headline thrill rides (TRON, Guardians, Everest, Gringotts) without holding anyone back.</span>
-                </div>
-                <div class="bg-white/10 rounded-xl p-3 border border-white/10">
-                  <span class="font-semibold text-amber-300">Group B (2 Adults + Both 5yos):</span>
-                  <span class="text-slate-200"> Enjoy nearby gentle rides, interactive play zones, snacks, or shows, then regroup for whole-family favorites.</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-slate-400 mt-4 pt-3 border-t border-white/10">
-              <strong>Universal Rule:</strong> Guests under 48" must ride with a supervising companion (14+), so an adult will always ride alongside each 5-year-old.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== WEEK-AT-A-GLANCE SCHEDULE ==================== -->
-    <section aria-labelledby="schedule-heading">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-        <div>
-          <h2 id="schedule-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
-            Week-at-a-Glance Schedule
-          </h2>
-          <p class="text-sm text-slate-500 mt-1">
-            Click any day to inspect its crowd rationale, events avoided, group-split ride preview, and pacing tips.
-          </p>
-        </div>
-
-        <!-- Filter Bar -->
-        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start sm:self-auto no-print" role="tablist" aria-label="Filter schedule days">
-          <button
-            onclick="setFilter('all')"
-            id="filter-all"
-            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm cursor-pointer"
-          >
-            All Days (8)
-          </button>
-          <button
-            onclick="setFilter('park')"
-            id="filter-park"
-            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer"
-          >
-            Park Days (4)
-          </button>
-          <button
-            onclick="setFilter('rest-travel')"
-            id="filter-rest-travel"
-            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer"
-          >
-            Rest &amp; Travel (4)
-          </button>
-        </div>
-      </div>
-
-      <!-- Dynamic Schedule Container -->
-      <div id="scheduleContainer" class="space-y-4">
-        <!-- Rendered by JavaScript -->
-      </div>
-    </section>
-
-    <!-- ==================== CROWD & EVENT RADAR MATRIX ==================== -->
-    <section aria-labelledby="radar-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-        <div>
-          <h2 id="radar-heading" class="text-lg sm:text-xl font-extrabold text-slate-900">
-            2027 Crowd &amp; Event Radar
-          </h2>
-          <p class="text-sm text-slate-500">
-            How our schedule dodges major January 2027 bottlenecks across Disney &amp; Universal.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
-          <span class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Dodged / Clear
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Managed / Moderate
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-rose-500"></span> High Crowd Event
-          </span>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto -mx-5 sm:mx-0 px-5 sm:px-0">
-        <table class="w-full text-left border-collapse min-w-[680px]">
-          <thead>
-            <tr class="border-b-2 border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-              <th class="py-3 pr-4 font-bold">Date &amp; Our Plan</th>
-              <th class="py-3 px-2 text-center font-bold">MLK Weekend</th>
-              <th class="py-3 px-2 text-center font-bold">UCA/UDA Nationals</th>
-              <th class="py-3 px-2 text-center font-bold">EPCOT Fest of Arts</th>
-              <th class="py-3 px-2 text-center font-bold">Disney After Hours</th>
-              <th class="py-3 px-2 text-center font-bold">Ext. Evening Hrs</th>
-              <th class="py-3 pl-2 text-center font-bold">Rock the Universe</th>
-            </tr>
-          </thead>
-          <tbody id="radarTableBody" class="divide-y divide-slate-100 text-sm">
-            <!-- Rendered by JavaScript -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ==================== MANAGING THE 3-DAY STREAK ==================== -->
-    <section aria-labelledby="pacing-heading" class="bg-gradient-to-r from-amber-50 via-white to-teal-50 rounded-2xl border border-amber-200/80 p-5 sm:p-6 shadow-sm">
-      <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-          </svg>
-        </div>
-        <div class="space-y-3">
-          <h2 id="pacing-heading" class="text-lg font-extrabold text-slate-900">
-            Managing the 3-Day Park Streak (Tue–Thu) &amp; Alternative Pacing
-          </h2>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Keeping <strong>Monday</strong> and <strong>Friday</strong> as rest days gives you a stress-free packing day before Saturday's flight, while placing three park days back-to-back midweek. Here is how to keep the 5- and 6-year-olds energized:
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-            <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
-              <p class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">1. Tuesday Midday Break</p>
-              <p class="text-xs sm:text-sm text-slate-600">
-                Magic Kingdom is your longest day. Since your Airbnb is minutes away, head back for a 2–3 hour afternoon rest/pool break—or book a cool, sit-down lunch.
-              </p>
-            </div>
-            <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/80">
-              <p class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">2. Lighter Middle Day</p>
-              <p class="text-xs sm:text-sm text-slate-600">
-                EPCOT on Wednesday naturally breaks up the pace with indoor aquariums, shows, and art activities—plus an easy early exit before fireworks if kids are tired.
-              </p>
-            </div>
-            <div class="bg-white/90 rounded-xl p-3.5 border border-amber-200">
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">3. Optional Mon/Tue Swap</p>
-              <p class="text-xs sm:text-sm text-slate-600">
-                To avoid 3 straight days, you could do <strong>Universal on Mon</strong> and <strong>Rest on Tue</strong> (creating two 2-day blocks). <em>Trade-off:</em> heavier MLK Day crowds at Universal.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== OPEN DECISIONS SANDBOX ==================== -->
-    <section aria-labelledby="decisions-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-      <div class="mb-6">
-        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-2">
-          Next Step: Ride Plans
-        </div>
-        <h2 id="decisions-heading" class="text-lg sm:text-xl font-extrabold text-slate-900">
-          Open Decisions Sandbox
-        </h2>
-        <p class="text-sm text-slate-500 mt-1">
-          Test combinations below with both families before we drill into individual park ride plans. Changing Sunday's park syncs live with the schedule above.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Decision 1: Sunday Park -->
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-          <h3 class="text-sm font-bold text-slate-900 mb-1">1. Sunday Park (Jan 17)</h3>
-          <p class="text-xs text-slate-500 mb-3">Synced with the Sunday schedule card</p>
-          <div class="space-y-2">
-            <button
-              type="button"
-              id="opt-sun-ak"
-              onclick="setSundayPark('ak')"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer"
-            >
-              <div class="flex items-center justify-between">
-                <span>Disney's Animal Kingdom</span>
-                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Rec.</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">Better MLK crowd flow &amp; calmer pace</p>
-            </button>
-            <button
-              type="button"
-              id="opt-sun-hs"
-              onclick="setSundayPark('hs')"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer"
-            >
-              <div>Disney's Hollywood Studios</div>
-              <p class="text-xs text-slate-500 mt-0.5">Toy Story / Star Wars (LL Multi Pass rec.)</p>
-            </button>
-          </div>
-        </div>
-
-        <!-- Decision 2: Universal Ticket Scope -->
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-          <h3 class="text-sm font-bold text-slate-900 mb-1">2. Universal Ticket Scope</h3>
-          <p class="text-xs text-slate-500 mb-3">For Thursday, Jan 21</p>
-          <div class="space-y-2">
-            <button
-              type="button"
-              id="opt-univ-usf"
-              onclick="setUniversalScope('usf')"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer"
-            >
-              <div>Universal Studios FL Only</div>
-              <p class="text-xs text-slate-500 mt-0.5">DreamWorks, Minions, Diagon Alley</p>
-            </button>
-            <button
-              type="button"
-              id="opt-univ-p2p"
-              onclick="setUniversalScope('p2p')"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer"
-            >
-              <div>Park-to-Park (+ Islands of Adv.)</div>
-              <p class="text-xs text-slate-500 mt-0.5">Adds Hogwarts Express &amp; Seuss Landing</p>
-            </button>
-            <button
-              type="button"
-              id="opt-univ-epic"
-              onclick="setUniversalScope('epic')"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition cursor-pointer"
-            >
-              <div>Epic Universe</div>
-              <p class="text-xs text-slate-500 mt-0.5">Super Nintendo World &amp; Isle of Berk</p>
-            </button>
-          </div>
-        </div>
-
-        <!-- Decision 3: Line Strategy & Mornings -->
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-4">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1">3. Skip-the-Line &amp; Mornings</h3>
-            <p class="text-xs text-slate-500 mb-2.5">Shapes our ride order &amp; budget</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                id="opt-ll-yes"
-                onclick="setLineStrategy('ll')"
-                class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer text-center"
-              >
-                Lightning Lane / Express
-              </button>
-              <button
-                type="button"
-                id="opt-ll-no"
-                onclick="setLineStrategy('standby')"
-                class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer text-center"
-              >
-                Standby Lines Only
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <p class="text-xs font-semibold text-slate-600 mb-2">Morning Arrival Pace</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                id="opt-pace-rope"
-                onclick="setMorningPace('ropedrop')"
-                class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer text-center"
-              >
-                Rope Drop (30–45m early)
-              </button>
-              <button
-                type="button"
-                id="opt-pace-relaxed"
-                onclick="setMorningPace('relaxed')"
-                class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer text-center"
-              >
-                Relaxed Morning Start
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Live Working Preferences Summary -->
-      <div class="mt-6 bg-slate-900 text-white rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Current Working Preferences</p>
-          <p id="preferencesSummaryText" class="text-sm text-slate-200 leading-relaxed">
-            <!-- Populated by JS -->
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="copyPreferences()"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-semibold transition shrink-0 cursor-pointer no-print"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-          </svg>
-          Copy Preferences
+      <div class="primary-tabs" role="tablist" aria-label="Top-level planner views">
+        <button type="button" class="primary-tab-btn active" data-top-tab="overview" role="tab" aria-selected="true">
+          Overview
+        </button>
+        <button type="button" class="primary-tab-btn" data-top-tab="per-day" role="tab" aria-selected="false">
+          Per Day <span class="nav-tab-badge">2 Ready</span>
         </button>
       </div>
-    </section>
-  </main>
 
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
-    Orlando 2027 Two-Family Vacation Planner &bull; January 16–23, 2027
+      <button type="button" class="btn-print-nav" id="printBtnNav">Print Plan</button>
+    </div>
+  </nav>
+
+  <!-- ==================== 2. TOP-LEVEL TAB 1: OVERVIEW ==================== -->
+  <div id="tab-overview" class="tab-panel" role="tabpanel">
+    <main class="container main-stack">
+
+      <!-- Hero Summary Banner -->
+      <section class="hero-banner">
+        <div class="hero-top">
+          <div>
+            <span class="hero-pill">Two-Family Master Schedule &bull; 2027</span>
+            <h1>Orlando 2027 Family Trip Planner</h1>
+            <div class="hero-meta">
+              <span><strong>Jan 16&ndash;23, 2027</strong></span>
+              <span>&bull;</span>
+              <span><strong>9 Guests</strong> (4 Adults, 5 Kids ages 5&ndash;8)</span>
+              <span>&bull;</span>
+              <span><strong>Off-Site Airbnb</strong></span>
+              <span>&bull;</span>
+              <span><strong>Park&ndash;Rest&ndash;Park&ndash;Park&ndash;Park&ndash;Rest</strong> (Mon &amp; Fri Rest Days)</span>
+            </div>
+          </div>
+          <div class="hero-actions no-print">
+            <button type="button" class="btn-hero-primary" data-jump-day="tue">
+              Open Tuesday MK Plan &rarr;
+            </button>
+            <button type="button" class="btn-hero-secondary" data-jump-day="wed">
+              Open Wednesday EPCOT Plan &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Party, Heights & 2+2 Split Strategy Drawer -->
+      <section class="card drawer-card" aria-label="Party profile and heights">
+        <button type="button" class="drawer-toggle" id="partyDrawerBtn" aria-expanded="true">
+          <div>
+            <div class="drawer-title">Party, Heights &amp; 2+2 Adult Split Strategy</div>
+            <div class="drawer-sub">5 kids (ages 5&ndash;8) &bull; Height cutoffs, thrill tolerance &amp; 2+2 adult coordination</div>
+          </div>
+          <span class="chevron open" id="partyDrawerChevron">&#9662;</span>
+        </button>
+        <div class="drawer-body" id="partyDrawerBody">
+          <div class="party-grid">
+            <div class="crew-box thrill">
+              <h3>Older Kids / Thrill Crew (53"&ndash;57")</h3>
+              <ul class="crew-list">
+                <li><strong>Two 8yo Girls:</strong> 57" &bull; <strong>One 6yo Girl:</strong> 53"</li>
+                <li>Tall enough for <strong>every single ride</strong> at Walt Disney World (48" max) &amp; Universal Studios Florida (48" max).</li>
+              </ul>
+            </div>
+            <div class="crew-box gentle">
+              <h3>Younger Kids / Gentle Crew (43", Low Thrill)</h3>
+              <ul class="crew-list">
+                <li><strong>5yo Boy:</strong> 43" &bull; <strong>5yo Girl:</strong> 43"</li>
+                <li>Clear height minimums for many rides (38"/40"/42"), so <strong>thrill tolerance—not height—is the main filter</strong>.</li>
+                <li><strong>Universal Rule:</strong> Guests under 48" must ride with a supervising companion (14+).</li>
+              </ul>
+            </div>
+            <div class="crew-box adults">
+              <h3>2+2 Adult Split Strategy (4 Adults)</h3>
+              <ul class="crew-list">
+                <li><strong>Thrill Crew:</strong> 2 Adults + 3 Older Kids hit headliner coasters for ~45-minute blocks.</li>
+                <li><strong>Gentle Crew:</strong> 2 Adults + Two 5-Year-Olds enjoy nearby gentle rides, shows, or indoor AC play areas, then regroup!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Sunday Park Toggle -->
+      <section class="sunday-bar no-print" aria-label="Sunday park selector">
+        <div class="sunday-bar-info">
+          <strong>Live Sunday, Jan 17 Park Toggle</strong>
+          <span>Dynamically updates Sunday's schedule card, Crowd Radar, Open Decisions sandbox, and the Sunday sub-tab in Per Day.</span>
+        </div>
+        <div class="pill-group" role="group" aria-label="Choose Sunday Park">
+          <button type="button" class="pill-btn active" data-sunday-park="ak">Animal Kingdom (Recommended)</button>
+          <button type="button" class="pill-btn" data-sunday-park="hs">Hollywood Studios</button>
+        </div>
+      </section>
+
+      <!-- Week-at-a-Glance Schedule -->
+      <section aria-labelledby="schedule-heading">
+        <div class="section-header">
+          <h2 id="schedule-heading" class="section-title">Week-at-a-Glance Schedule (Sat, Jan 16 &ndash; Sat, Jan 23)</h2>
+          <p class="section-subtitle">Engineered to dodge MLK Day peak crowds, After Hours surges, Extended Evening Hours, and Universal's Rock the Universe.</p>
+        </div>
+
+        <div class="controls-bar no-print">
+          <div class="pill-group" role="tablist" aria-label="Filter schedule days">
+            <button type="button" class="pill-btn active" data-day-filter="all">All Days (8)</button>
+            <button type="button" class="pill-btn" data-day-filter="park">Park Days (4)</button>
+            <button type="button" class="pill-btn" data-day-filter="rest">Rest &amp; Travel (4)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-outline" id="expandAllDaysBtn">Expand All</button>
+            <button type="button" class="btn-outline" id="collapseAllDaysBtn">Collapse All</button>
+          </div>
+        </div>
+
+        <div id="scheduleContainer" class="schedule-list"></div>
+      </section>
+
+      <!-- 2027 Crowd & Event Radar Table -->
+      <section aria-labelledby="radar-heading">
+        <div class="section-header">
+          <h2 id="radar-heading" class="section-title">2027 Crowd &amp; Event Radar</h2>
+          <p class="section-subtitle">Key holiday weekends, special events, and Jan 2027 refurbishments factored into your schedule.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th>Event / Factor</th>
+                <th>2027 Dates</th>
+                <th>Affected Park(s)</th>
+                <th>Status</th>
+                <th>How Our Schedule Handles It</th>
+              </tr>
+            </thead>
+            <tbody id="radarTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Open Decisions Sandbox -->
+      <section class="card sandbox-card" aria-labelledby="decisions-heading">
+        <div class="section-header" style="margin-bottom:4px;">
+          <h2 id="decisions-heading" class="section-title">Open Decisions Sandbox</h2>
+          <p class="section-subtitle">Test preferences for the open questions and copy a clean summary to share with the other family.</p>
+        </div>
+
+        <div class="decisions-grid">
+          <!-- Decision 1: Sunday Park -->
+          <div class="decision-group">
+            <h3>1. Sunday, Jan 17 Park (Synced)</h3>
+            <div class="radio-stack">
+              <label class="radio-card selected" data-radio-card="sunday-ak">
+                <input type="radio" name="sundayPark" value="ak" checked />
+                <span>
+                  <span class="radio-title">Animal Kingdom (Recommended)</span>
+                  <span class="radio-desc">Best MLK Sunday crowd absorption, earlier close, wide paths for 9 people.</span>
+                </span>
+              </label>
+              <label class="radio-card" data-radio-card="sunday-hs">
+                <input type="radio" name="sundayPark" value="hs" />
+                <span>
+                  <span class="radio-title">Hollywood Studios</span>
+                  <span class="radio-desc">Toy Story Land, Star Wars &amp; Frozen Sing-Along; heavier holiday waits.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Decision 2: Universal Ticket -->
+          <div class="decision-group">
+            <h3>2. Thursday Universal Ticket</h3>
+            <div class="radio-stack">
+              <label class="radio-card selected" data-radio-card="uni-usf">
+                <input type="radio" name="uniTicket" value="usf" checked />
+                <span>
+                  <span class="radio-title">Universal Studios Florida Only</span>
+                  <span class="radio-desc">DreamWorks Land, Minion Land, E.T., Diagon Alley. Relaxed 1-park pace.</span>
+                </span>
+              </label>
+              <label class="radio-card" data-radio-card="uni-p2p">
+                <input type="radio" name="uniTicket" value="p2p" />
+                <span>
+                  <span class="radio-title">Park-to-Park (USF + IOA)</span>
+                  <span class="radio-desc">Adds Hogwarts Express, Seuss Landing (great for 5yos), &amp; Hogsmeade.</span>
+                </span>
+              </label>
+              <label class="radio-card" data-radio-card="uni-epic">
+                <input type="radio" name="uniTicket" value="epic" />
+                <span>
+                  <span class="radio-title">Universal Epic Universe</span>
+                  <span class="radio-desc">Super Nintendo World &amp; How to Train Your Dragon &ndash; Isle of Berk.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Decision 3: Line Strategy & Morning Pace -->
+          <div class="decision-group">
+            <h3>3. Line Strategy &amp; Morning Pace</h3>
+            <div class="radio-stack">
+              <label class="radio-card selected" data-radio-card="line-ll-rope">
+                <input type="radio" name="lineStrategy" value="ll-rope" checked />
+                <span>
+                  <span class="radio-title">LLMP + Rope Drop</span>
+                  <span class="radio-desc">Shortest waits (10&ndash;20 min) &amp; easiest pacing with 5 kids.</span>
+                </span>
+              </label>
+              <label class="radio-card" data-radio-card="line-standby-rope">
+                <input type="radio" name="lineStrategy" value="standby-rope" />
+                <span>
+                  <span class="radio-title">Standby + Rope Drop</span>
+                  <span class="radio-desc">Saves ~$230&ndash;$405/day; relies on early arrival &amp; late-day dips.</span>
+                </span>
+              </label>
+              <label class="radio-card" data-radio-card="line-relaxed">
+                <input type="radio" name="lineStrategy" value="relaxed" />
+                <span>
+                  <span class="radio-title">Relaxed Start (LLMP Recommended)</span>
+                  <span class="radio-desc">Arrive ~9:30&ndash;10:00 AM; use pre-booked LLs to skip morning rush.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sandbox-footer no-print">
+          <button type="button" class="btn-primary" id="copyPrefsBtn">Copy Working Preferences</button>
+          <span id="copyFeedback" class="copy-feedback" role="status" aria-live="polite">Copied working preferences to clipboard!</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== 3. TOP-LEVEL TAB 2: PER DAY ==================== -->
+  <div id="tab-per-day" class="tab-panel hidden" role="tabpanel">
+    <main class="container main-stack">
+
+      <!-- Horizontal 4-Day Sub-Tab Selector Bar -->
+      <section aria-label="Park day selector">
+        <div class="day-selector-bar no-print" role="tablist">
+          <button type="button" class="subtab-btn" data-day-tab="sun" role="tab">
+            <div class="subtab-top">
+              <span class="subtab-date">Sun, Jan 17</span>
+              <span class="badge badge-slate">Ready to Plan</span>
+            </div>
+            <span class="subtab-park" id="subtab-sun-label">Animal Kingdom</span>
+          </button>
+
+          <button type="button" class="subtab-btn active" data-day-tab="tue" role="tab">
+            <div class="subtab-top">
+              <span class="subtab-date">Tue, Jan 19</span>
+              <span class="badge badge-emerald">Plan Ready</span>
+            </div>
+            <span class="subtab-park">Magic Kingdom</span>
+          </button>
+
+          <button type="button" class="subtab-btn" data-day-tab="wed" role="tab">
+            <div class="subtab-top">
+              <span class="subtab-date">Wed, Jan 20</span>
+              <span class="badge badge-emerald">Plan Ready</span>
+            </div>
+            <span class="subtab-park">EPCOT</span>
+          </button>
+
+          <button type="button" class="subtab-btn" data-day-tab="thu" role="tab">
+            <div class="subtab-top">
+              <span class="subtab-date">Thu, Jan 21</span>
+              <span class="badge badge-slate">Ready to Plan</span>
+            </div>
+            <span class="subtab-park">Universal Studios</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SUB-TAB: TUESDAY, JAN 19 — MAGIC KINGDOM (#day-tue) -->
+      <section id="day-tue" class="perday-panel" aria-labelledby="mk-heading">
+        <div class="park-header-card mk-theme">
+          <span class="badge badge-amber">Park Day 2 &bull; Lowest-Crowd Magic Kingdom Day of the Week</span>
+          <h2 id="mk-heading">Tuesday, Jan 19 &mdash; Magic Kingdom Optimal Ride Plan</h2>
+          <p>Toggle between Path A (Lightning Lane Multi Pass) and Path B (Standby Only), and filter by crew for smooth 2+2 adult coordination.</p>
+
+          <!-- Logistics & Height Reality Strip -->
+          <div class="alerts-strip">
+            <div class="alert-tile">
+              <strong>Off-Site Arrival &amp; 3-Day LL Window</strong>
+              No 8:30 AM Early Entry—arrive at TTC by <strong>8:15 AM</strong> for 9:00 AM open. Off-site LL books 3 days ahead on <strong>Sat, Jan 16 at 7:00 AM ET</strong>.
+            </div>
+            <div class="alert-tile">
+              <strong>2027 Closures &amp; Open Rides</strong>
+              <strong>Pirates of the Caribbean</strong> &amp; <strong>Carousel of Progress</strong> are closed. <strong>Tiana's Bayou Adventure</strong> is OPEN; Virtual Queues are retired (TRON has standby or Single Pass).
+            </div>
+            <div class="alert-tile">
+              <strong>Height &amp; Thrill Reality</strong>
+              Thrill Crew (53"&ndash;57") clears <strong>every ride</strong> (48" max). Gentle Crew (43") clears Tiana's/Big Thunder/Mine Train by height, so splits are purely for thrill comfort.
+            </div>
+            <div class="alert-tile">
+              <strong>5-Year-Old Stamina Tip</strong>
+              Plan a cool, seated indoor lunch or a 2-hour Airbnb break (<strong>1:30&ndash;3:30 PM</strong>) so everyone stays fresh for Wednesday EPCOT.
+            </div>
+          </div>
+        </div>
+
+        <div class="card park-body-card">
+          <div class="park-controls-row no-print">
+            <div class="segmented-control" role="tablist" aria-label="Magic Kingdom Path Strategy">
+              <button type="button" class="seg-btn active-ll" data-mk-path="ll">
+                Path A: Lightning Lane Multi Pass (+ Optional Thrill SP)
+              </button>
+              <button type="button" class="seg-btn" data-mk-path="standby">
+                Path B: Standby Only (No Paid Passes)
+              </button>
+            </div>
+
+            <div class="pill-group" role="group" aria-label="Filter Magic Kingdom by crew">
+              <button type="button" class="pill-btn active" data-mk-crew="all">Full Plan</button>
+              <button type="button" class="pill-btn" data-mk-crew="whole">Whole Group</button>
+              <button type="button" class="pill-btn" data-mk-crew="thrill">Thrill Crew (53"&ndash;57")</button>
+              <button type="button" class="pill-btn" data-mk-crew="gentle">Gentle Crew (43")</button>
+            </div>
+          </div>
+
+          <div id="mkBlueprintBox"></div>
+          <div id="mkTimeline" class="timeline"></div>
+
+          <div class="compare-strip">
+            <h3>Path A vs. Path B &mdash; Magic Kingdom Side-by-Side Comparison (9 Guests)</h3>
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>Path A: Lightning Lane Multi Pass</th>
+                    <th>Path B: Standby Only (No Paid Passes)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Est. Cost (9 Guests)</strong></td>
+                    <td><strong>~$225&ndash;$360</strong> for LLMP (all 9) + optional Single Passes for 5 Thrill Crew guests (TRON / Seven Dwarfs).</td>
+                    <td><strong>$0 Extra</strong> &mdash; saves ~$250&ndash;$450+ for dining or souvenirs.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Avg Wait Times</strong></td>
+                    <td><strong>10&ndash;20 minutes</strong> on booked rides; saves ~2.5&ndash;3.5 hours across the day.</td>
+                    <td><strong>25&ndash;55 minutes</strong> on headliners; managed via rope drop, parade lull &amp; evening drop-offs.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stress Level</strong></td>
+                    <td><strong>Low&ndash;Moderate:</strong> Easiest with 5-year-olds; 1 adult handles phone bookings.</td>
+                    <td><strong>Moderate:</strong> Requires early TTC arrival and patience during midday queues.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best For</strong></td>
+                    <td>Maximum rides, minimal standing in line, and an easy midday Airbnb break.</td>
+                    <td>Budget-conscious groups comfortable skipping 1 headliner or staying until fireworks.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Key Trade-offs</strong></td>
+                    <td>Upfront cost + 7:00 AM ET booking on travel day (Sat, Jan 16).</td>
+                    <td>Longer lines for Peter Pan, Jungle Cruise, and Thrill Crew coasters.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-TAB: WEDNESDAY, JAN 20 — EPCOT (#day-wed) -->
+      <section id="day-wed" class="perday-panel hidden" aria-labelledby="epcot-heading">
+        <div class="park-header-card epcot-theme">
+          <span class="badge badge-amber">Park Day 3 &bull; Calm Midweek Festival of the Arts Day</span>
+          <h2 id="epcot-heading">Wednesday, Jan 20 &mdash; EPCOT Optimal Ride Plan</h2>
+          <p>Toggle between Path A (Lightning Lane Multi Pass + optional Thrill-Only Guardians Single Pass) and Path B (Standby Only), and filter by crew.</p>
+
+          <!-- Logistics & Height Reality Strip -->
+          <div class="alerts-strip">
+            <div class="alert-tile">
+              <strong>Festival of the Arts &amp; Zero Events</strong>
+              Calm midweek day with Chalk Art, Paint-by-Numbers mural, and Figment scavenger hunt. No Extended Evening Hours or After Hours today.
+            </div>
+            <div class="alert-tile">
+              <strong>2027 Updates &amp; Closures</strong>
+              <strong>Soarin' Across America</strong> is running! <strong>Rose &amp; Crown</strong> closed Jan 11. <strong>Guardians: Cosmic Rewind</strong> has regular standby or Single Pass (no virtual queue).
+            </div>
+            <div class="alert-tile">
+              <strong>Off-Site 3-Day LL Window</strong>
+              Books <strong>Sun, Jan 17 at 7:00 AM ET</strong> (set an alarm before Sunday's park!). Enter via Main Entrance at 9:00 AM (Early Entry is 8:30 AM resort-only).
+            </div>
+            <div class="alert-tile">
+              <strong>Height Reality &amp; Pacing</strong>
+              All 5 kids clear every EPCOT ride height limit (42" Guardians, 40" Test Track/Soarin'). Optional early exit (~6:30&ndash;7:00 PM) before 9:00 PM Luminous fireworks.
+            </div>
+          </div>
+        </div>
+
+        <div class="card park-body-card">
+          <div class="park-controls-row no-print">
+            <div class="segmented-control" role="tablist" aria-label="EPCOT Path Strategy">
+              <button type="button" class="seg-btn active-ll" data-epcot-path="ll">
+                Path A: Lightning Lane Multi Pass (+ Optional Guardians SP)
+              </button>
+              <button type="button" class="seg-btn" data-epcot-path="standby">
+                Path B: Standby Only (No Paid Passes)
+              </button>
+            </div>
+
+            <div class="pill-group" role="group" aria-label="Filter EPCOT by crew">
+              <button type="button" class="pill-btn active" data-epcot-crew="all">Full Plan</button>
+              <button type="button" class="pill-btn" data-epcot-crew="whole">Whole Group</button>
+              <button type="button" class="pill-btn" data-epcot-crew="thrill">Thrill Crew (53"&ndash;57")</button>
+              <button type="button" class="pill-btn" data-epcot-crew="gentle">Gentle Crew (43")</button>
+            </div>
+          </div>
+
+          <div id="epcotBlueprintBox"></div>
+          <div id="epcotTimeline" class="timeline"></div>
+
+          <div class="compare-strip">
+            <h3>Path A vs. Path B &mdash; EPCOT Side-by-Side Comparison (9 Guests)</h3>
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>Path A: Lightning Lane Multi Pass (+ Optional Guardians SP)</th>
+                    <th>Path B: Standby Only (No Paid Passes)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Est. Cost (9 Guests)</strong></td>
+                    <td><strong>~$235&ndash;$290</strong> for LLMP (all 9) + optional <strong>~$90&ndash;$115</strong> for Guardians Single Pass (Thrill Crew 5 only).</td>
+                    <td><strong>$0 Extra</strong> &mdash; saves ~$300&ndash;$400+ for Festival booths &amp; dining.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Avg Wait Times</strong></td>
+                    <td><strong>~1.5&ndash;2 hours</strong> total waiting across the entire day.</td>
+                    <td><strong>~4&ndash;5 hours</strong> total waiting across the day.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Big 4 Headliners</strong></td>
+                    <td>Hits <strong>all 4 comfortably</strong> (Guardians, Test Track, Frozen, Remy) with an easy 6:30 PM exit option.</td>
+                    <td>Hits <strong>3&ndash;4</strong> with 50&ndash;70 min waits; likely staying past 7:30 PM.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best For</strong></td>
+                    <td>Keeping 5-year-olds happy on day 2 of a 3-day park streak while enjoying Festival of the Arts.</td>
+                    <td>Saving $300&ndash;$400 if both families don't mind two 50&ndash;65 min waits or skipping 1 headliner.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-TABS: SUNDAY (#day-sun) & THURSDAY (#day-thu) READY TO PLAN CARDS -->
+      <section id="day-sun" class="perday-panel hidden"></section>
+      <section id="day-thu" class="perday-panel hidden"></section>
+
+    </main>
+  </div>
+
+  <footer class="page-footer">
+    Orlando 2027 Trip Planner &bull; Jan 16&ndash;23, 2027 &bull; 2 Families (9 Guests) &bull; Self-Contained Edition
   </footer>
 
-  <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 no-print"></div>
-
-  <!-- ==================== INTERACTIVE APPLICATION LOGIC ==================== -->
   <script>
-    // Application State
-    const state = {
-      filter: 'all', // 'all' | 'park' | 'rest-travel'
-      sundayPark: 'ak', // 'ak' | 'hs'
-      universalScope: 'usf', // 'usf' | 'p2p' | 'epic'
-      lineStrategy: 'll', // 'll' | 'standby'
-      morningPace: 'ropedrop', // 'ropedrop' | 'relaxed'
-      expandedDays: new Set(['sun-17', 'tue-19']), // Default expanded key days
-      allExpanded: false,
-      partyDrawerOpen: false
-    };
+    (function () {
+      'use strict';
 
-    // Complete 8-Day Schedule Data
-    function getScheduleData() {
-      const isAK = state.sundayPark === 'ak';
-
-      return [
-        {
-          id: 'sat-16',
-          date: 'Sat, Jan 16',
-          type: 'travel',
-          badge: 'Travel / Arrival',
-          title: 'Arrival Day & Airbnb Check-In',
-          subtitle: 'No parks booked — travel day',
-          crowdLevel: 'N/A',
-          crowdColor: 'slate',
-          rationale: 'Dedicated travel day so both families can arrive without rushing to a park gate. Use the afternoon to settle into the Airbnb, unpack, and do a grocery run for breakfasts, park snacks, and water bottles.',
-          eventsAvoided: ['MLK Saturday Peak Crowds', 'College Nationals Park Surge'],
-          pacingTip: 'Get the kids to bed on time so everyone is rested for your first full park day on Sunday.'
-        },
-        {
-          id: 'sun-17',
-          date: 'Sun, Jan 17',
-          type: 'park',
-          badge: 'Park Day 1',
-          isSundayToggle: true,
-          title: isAK ? "Disney's Animal Kingdom" : "Disney's Hollywood Studios",
-          subtitle: isAK
-            ? 'Recommended for MLK Sunday crowds & calmer pace'
-            : 'Toy Story & Star Wars focus — arrive early',
-          crowdLevel: isAK ? 'Moderate–High (Best Absorbed)' : 'High (MLK Weekend)',
-          crowdColor: isAK ? 'amber' : 'rose',
-          rationale: isAK
-            ? 'Sunday is the busiest day of your trip due to MLK Weekend, UCA/UDA College Nationals (Jan 15–17), and EPCOT Festival of the Arts opening weekend. Animal Kingdom absorbs holiday crowds better than Magic Kingdom or EPCOT, offers wide paths for 9 people, and closes earlier after travel day. With DinoLand U.S.A. / DINOSAUR permanently closed for the Tropical Americas expansion, fewer guests treat it as a full-day park.'
-            : 'Sunday is the busiest day of your trip (MLK Weekend + College Nationals). Hollywood Studios is workable with an early arrival, though ride wait times spike faster here on holiday weekends—making Lightning Lane Multi Pass strongly recommended.',
-          eventsAvoided: ['Magic Kingdom MLK Crush', 'EPCOT Festival Opening Weekend'],
-          wholeGroupRides: isAK
-            ? ['Kilimanjaro Safaris', "Na'vi River Journey", 'Festival of the Lion King', 'Finding Nemo: The Big Blue... and Beyond!', 'Animal Trails', "Bluey's Wild World / Jumping Junction"]
-            : ["Mickey & Minnie's Runaway Railway", 'Toy Story Mania!', 'Alien Swirling Saucers (32")', 'Frozen Sing-Along', 'Disney Jr. Shows'],
-          splitRides: isAK
-            ? ['Avatar Flight of Passage (44")', 'Expedition Everest (44")']
-            : ["Rock 'n' Roller Coaster Starring The Muppets (48\")", 'Tower of Terror (40")', 'Star Wars: Rise of the Resistance (40")', 'Slinky Dog Dash (38")', 'Millennium Falcon: Smugglers Run (38")'],
-          pacingTip: isAK
-            ? 'Enjoy the earlier park closing time to grab a relaxed dinner and recharge before Monday’s rest day.'
-            : 'Plan 2+2 adult splits in Galaxy’s Edge and Sunset Blvd so the 5-year-olds can enjoy shows or Toy Story Mania while older kids hit thrill rides.'
-        },
-        {
-          id: 'mon-18',
-          date: 'Mon, Jan 18',
-          type: 'rest',
-          badge: 'Rest Day #1',
-          title: 'Airbnb Pool & Recharge Day',
-          subtitle: 'Strategic MLK Day crowd dodge',
-          crowdLevel: 'Bypassed',
-          crowdColor: 'emerald',
-          rationale: 'Taking Monday off completely bypasses MLK Day holiday crowds, Magic Kingdom’s After Hours (7:00 PM entry surge), and EPCOT’s Extended Evening Hours + Festival opening weekend rush.',
-          eventsAvoided: ['MLK Day Holiday Crowds', 'MK After Hours (7 PM Surge)', 'EPCOT Extended Evening Hours'],
-          pacingTip: 'Sleep in, enjoy the Airbnb pool, and prep park bags for Tuesday’s Magic Kingdom day.'
-        },
-        {
-          id: 'tue-19',
-          date: 'Tue, Jan 19',
-          type: 'park',
-          badge: 'Park Day 2',
-          title: 'Magic Kingdom',
-          subtitle: 'Lowest-crowd MK window of the week',
-          crowdLevel: 'Low–Moderate',
-          crowdColor: 'emerald',
-          rationale: 'Schools are back in session after the holiday weekend, causing a sharp crowd drop. There are no After Hours or Extended Evening Hours scheduled today—making this typically the lowest-crowd Magic Kingdom day of the week.',
-          eventsAvoided: ['Mon MK After Hours', 'Wed MK Extended Evening Hours'],
-          refurbNote: '2027 Refurbishments: Pirates of the Caribbean (closing Jan 11) and Carousel of Progress are scheduled to be closed.',
-          wholeGroupRides: ['Peter Pan’s Flight', 'Many Adventures of Winnie the Pooh', "it's a small world", 'Dumbo the Flying Elephant', 'Jungle Cruise', 'Buzz Lightyear’s Space Ranger Spin', 'Tomorrowland Transit Authority PeopleMover', 'Haunted Mansion (mildly spooky)'],
-          splitRides: ['TRON Lightcycle / Run (48")', 'Space Mountain (44")', "Tiana's Bayou Adventure (40\")", 'Big Thunder Mountain Railroad (38")', 'Seven Dwarfs Mine Train (38")'],
-          pacingTip: 'This is your longest park day and kicks off the Tue–Thu streak. Plan a 2–3 hour midday break back at the Airbnb or a cool sit-down lunch.'
-        },
-        {
-          id: 'wed-20',
-          date: 'Wed, Jan 20',
-          type: 'park',
-          badge: 'Park Day 3',
-          title: 'EPCOT',
-          subtitle: 'Calm midweek Festival of the Arts day',
-          crowdLevel: 'Low–Moderate',
-          crowdColor: 'emerald',
-          rationale: 'Midweek is the calmest time to experience the EPCOT International Festival of the Arts (featuring a kid-friendly Figment scavenger hunt, chalk art, and interactive paint-by-number murals). Going Wednesday avoids Magic Kingdom’s Extended Evening Hours and EPCOT’s Thursday After Hours.',
-          eventsAvoided: ['MK Extended Evening Hours (Wed)', 'EPCOT After Hours (Thu)', 'Festival Weekend Local Rush'],
-          wholeGroupRides: ['Frozen Ever After', "Remy's Ratatouille Adventure", 'The Seas with Nemo & Friends', 'Journey of Water, Inspired by Moana', "Soarin' Around the World (40\", gentle)", 'Living with the Land'],
-          splitRides: ['Guardians of the Galaxy: Cosmic Rewind (42", intense)', 'Test Track (40", fast)', 'Mission: SPACE (40" Green / 44" Orange)'],
-          pacingTip: 'Ideal lighter middle day of your 3-day streak—plenty of indoor aquariums, shows, and an easy early exit before fireworks if the kids are tired.'
-        },
-        {
-          id: 'thu-21',
-          date: 'Thu, Jan 21',
-          type: 'park',
-          badge: 'Park Day 4',
-          title: 'Universal Studios Florida',
-          subtitle: 'Clear of Friday’s Rock the Universe early closure',
-          crowdLevel: 'Low',
-          crowdColor: 'emerald',
-          rationale: 'Midweek January crowds at Universal are generally low. Visiting Thursday keeps your group completely clear of Friday’s Rock the Universe Christian music festival (4:00 PM event entry, early park closure, and heavy youth-group crowds).',
-          eventsAvoided: ['Rock the Universe Early Closure (Fri)', 'EPCOT After Hours (Thu)'],
-          ticketNote: 'Ticket Options: Stick to Universal Studios Florida, add Islands of Adventure (Park-to-Park for Hogwarts Express & Seuss Landing), or explore Epic Universe (Super Nintendo World & Isle of Berk).',
-          wholeGroupRides: ['E.T. Adventure (34")', 'DreamWorks Land & Trolls Trollercoaster (36", mild)', 'Illumination’s Villain-Con Minion Blast', 'Despicable Me Minion Mayhem (stationary seats available)', 'Kang & Kodos’ Twirl ‘n’ Hurl'],
-          splitRides: ['Revenge of the Mummy (48", dark/intense)', 'Harry Potter and the Escape from Gringotts (42")', 'TRANSFORMERS: The Ride-3D (40")', 'The Simpsons Ride (40")', 'MEN IN BLACK Alien Attack (42")'],
-          pacingTip: 'Remember that guests under 48" need a supervising companion (14+) at Universal—pair 1 adult with each 5-year-old on eligible rides.'
-        },
-        {
-          id: 'fri-22',
-          date: 'Fri, Jan 22',
-          type: 'rest',
-          badge: 'Rest Day #2',
-          title: 'Pack, Swim & Relax Day',
-          subtitle: 'Stress-free prep before departure',
-          crowdLevel: 'Bypassed',
-          crowdColor: 'emerald',
-          rationale: 'Gives both families a relaxed day to pack, do laundry, and let the kids unwind by the pool before Saturday’s travel. Also neatly dodges Universal’s Rock the Universe festival and Friday evening local crowds at EPCOT and Disney.',
-          eventsAvoided: ['Universal Rock the Universe (Fri–Sat)', 'Friday Evening Local Park Surge'],
-          pacingTip: 'Do a fun farewell family dinner near the Airbnb and load suitcases into the vehicles before bed.'
-        },
-        {
-          id: 'sat-23',
-          date: 'Sat, Jan 23',
-          type: 'travel',
-          badge: 'Travel / Departure',
-          title: 'Checkout & Head Home',
-          subtitle: 'No parks booked — travel day',
-          crowdLevel: 'N/A',
-          crowdColor: 'slate',
-          rationale: 'Dedicated departure day with zero park stress after a restful Friday.',
-          eventsAvoided: ['Weekend Airport & Park Rush'],
-          pacingTip: 'Double-check all chargers, souvenirs, and MagicBands before Airbnb checkout.'
-        }
-      ];
-    }
-
-    // Badge Styling Helper
-    function getBadgeClasses(type) {
-      if (type === 'park') return 'bg-teal-100 text-teal-800 border-teal-200';
-      if (type === 'rest') return 'bg-amber-100 text-amber-800 border-amber-200';
-      return 'bg-slate-200 text-slate-700 border-slate-300';
-    }
-
-    function getCrowdClasses(color) {
-      if (color === 'emerald') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      if (color === 'amber') return 'bg-amber-50 text-amber-800 border-amber-200';
-      if (color === 'rose') return 'bg-rose-50 text-rose-700 border-rose-200';
-      return 'bg-slate-100 text-slate-600 border-slate-200';
-    }
-
-    // Render Schedule Cards
-    function renderSchedule() {
-      const container = document.getElementById('scheduleContainer');
-      const days = getScheduleData();
-
-      const filtered = days.filter(day => {
-        if (state.filter === 'all') return true;
-        if (state.filter === 'park') return day.type === 'park';
-        return day.type === 'rest' || day.type === 'travel';
-      });
-
-      container.innerHTML = filtered.map(day => {
-        const isExpanded = state.expandedDays.has(day.id);
-        const accentBorder = day.type === 'park'
-          ? 'border-l-4 border-l-teal-500'
-          : day.type === 'rest'
-            ? 'border-l-4 border-l-amber-400'
-            : 'border-l-4 border-l-slate-400';
-
-        // Sunday Park Toggle UI
-        const sundayToggleHtml = day.isSundayToggle ? `
-          <div class="mb-4 p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Compare Sunday Options:</span>
-            <div class="inline-flex bg-white p-1 rounded-lg border border-slate-200 shadow-xs">
-              <button
-                type="button"
-                onclick="event.stopPropagation(); setSundayPark('ak')"
-                class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${state.sundayPark === 'ak' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}"
-              >
-                Animal Kingdom (Rec.)
-              </button>
-              <button
-                type="button"
-                onclick="event.stopPropagation(); setSundayPark('hs')"
-                class="px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${state.sundayPark === 'hs' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}"
-              >
-                Hollywood Studios
-              </button>
-            </div>
-          </div>
-        ` : '';
-
-        // Ride Split Preview (for Park Days)
-        const ridesHtml = day.wholeGroupRides ? `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="bg-teal-50/60 border border-teal-200/70 rounded-xl p-4">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-2 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-                Whole Group Together (Low Thrill)
-              </h4>
-              <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc list-inside">
-                ${day.wholeGroupRides.map(r => `<li>${r}</li>`).join('')}
-              </ul>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                Older Kids Thrill Split (53"–57")
-              </h4>
-              <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc list-inside">
-                ${day.splitRides.map(r => `<li>${r}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        ` : '';
-
-        // Refurbishment or Ticket Note
-        const extraNoteHtml = (day.refurbNote || day.ticketNote) ? `
-          <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-xs sm:text-sm text-amber-900">
-            <strong>Note:</strong> ${day.refurbNote || day.ticketNote}
-          </div>
-        ` : '';
-
-        return `
-          <article class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 ${accentBorder} overflow-hidden transition hover:shadow-md">
-            <button
-              type="button"
-              onclick="toggleDay('${day.id}')"
-              class="w-full text-left px-4 sm:px-6 py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 transition"
-              aria-expanded="${isExpanded}"
-            >
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 min-w-0">
-                <div class="shrink-0 sm:w-28">
-                  <div class="text-xs font-bold uppercase tracking-wider text-slate-400">${day.date.split(',')[0]}</div>
-                  <div class="text-base font-extrabold text-slate-900">${day.date.split(',')[1]}</div>
-                </div>
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getBadgeClasses(day.type)}">
-                      ${day.badge}
-                    </span>
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getCrowdClasses(day.crowdColor)}">
-                      Crowds: ${day.crowdLevel}
-                    </span>
-                  </div>
-                  <h3 class="text-base sm:text-lg font-bold text-slate-900 truncate">${day.title}</h3>
-                  <p class="text-xs sm:text-sm text-slate-500">${day.subtitle}</p>
-                </div>
-              </div>
-              <span class="text-slate-400 shrink-0 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </span>
-            </button>
-
-            <div class="${isExpanded ? 'block' : 'hidden'} print-expand border-t border-slate-100 px-4 sm:px-6 py-5 bg-white">
-              ${sundayToggleHtml}
-
-              <div class="space-y-3">
-                <div>
-                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Why This Day Was Chosen</h4>
-                  <p class="text-sm text-slate-700 leading-relaxed">${day.rationale}</p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 pt-1">
-                  <span class="text-xs font-semibold text-slate-500">Bottlenecks Avoided:</span>
-                  ${day.eventsAvoided.map(ev => `
-                    <span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
-                      <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                      </svg>
-                      ${ev}
-                    </span>
-                  `).join('')}
-                </div>
-
-                ${extraNoteHtml}
-                ${ridesHtml}
-
-                <div class="mt-4 pt-3 border-t border-slate-100 flex items-start gap-2 text-xs sm:text-sm text-slate-600">
-                  <span class="font-bold text-teal-700 shrink-0">Pacing Tip:</span>
-                  <span>${day.pacingTip}</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // Render Crowd & Event Radar Matrix
-    function renderRadar() {
-      const tbody = document.getElementById('radarTableBody');
-      const sunName = state.sundayPark === 'ak' ? 'Animal Kingdom' : 'Hollywood Studios';
-
-      const rows = [
-        {
-          day: 'Sun, Jan 17',
-          plan: sunName,
-          mlk: { type: 'warn', text: 'Active (Managed)' },
-          uca: { type: 'warn', text: 'Finals Day' },
-          arts: { type: 'ok', text: 'Dodged EPCOT' },
-          afterHrs: { type: 'ok', text: 'None' },
-          extHrs: { type: 'ok', text: 'None' },
-          rock: { type: 'ok', text: 'None' }
-        },
-        {
-          day: 'Mon, Jan 18',
-          plan: 'Rest Day #1',
-          mlk: { type: 'ok', text: 'Dodged (Off)' },
-          uca: { type: 'ok', text: 'Ended' },
-          arts: { type: 'ok', text: 'Dodged (Off)' },
-          afterHrs: { type: 'red', text: 'MK (Dodged)' },
-          extHrs: { type: 'red', text: 'EPCOT (Dodged)' },
-          rock: { type: 'ok', text: 'None' }
-        },
-        {
-          day: 'Tue, Jan 19',
-          plan: 'Magic Kingdom',
-          mlk: { type: 'ok', text: 'Over' },
-          uca: { type: 'ok', text: 'Over' },
-          arts: { type: 'ok', text: 'Clear' },
-          afterHrs: { type: 'ok', text: 'None' },
-          extHrs: { type: 'ok', text: 'None' },
-          rock: { type: 'ok', text: 'None' }
-        },
-        {
-          day: 'Wed, Jan 20',
-          plan: 'EPCOT',
-          mlk: { type: 'ok', text: 'Over' },
-          uca: { type: 'ok', text: 'Over' },
-          arts: { type: 'ok', text: 'Calm Midweek' },
-          afterHrs: { type: 'ok', text: 'None' },
-          extHrs: { type: 'ok', text: 'MK (Dodged)' },
-          rock: { type: 'ok', text: 'None' }
-        },
-        {
-          day: 'Thu, Jan 21',
-          plan: 'Universal Studios',
-          mlk: { type: 'ok', text: 'Over' },
-          uca: { type: 'ok', text: 'Over' },
-          arts: { type: 'ok', text: 'Clear' },
-          afterHrs: { type: 'ok', text: 'EPCOT (Dodged)' },
-          extHrs: { type: 'ok', text: 'None' },
-          rock: { type: 'ok', text: 'Clear (Starts Fri)' }
-        },
-        {
-          day: 'Fri, Jan 22',
-          plan: 'Rest Day #2 (Pack)',
-          mlk: { type: 'ok', text: 'Over' },
-          uca: { type: 'ok', text: 'Over' },
-          arts: { type: 'ok', text: 'Dodged Locals' },
-          afterHrs: { type: 'ok', text: 'None' },
-          extHrs: { type: 'ok', text: 'None' },
-          rock: { type: 'red', text: 'Univ. (Dodged)' }
-        }
-      ];
-
-      function renderCell(cell) {
-        if (cell.type === 'ok') {
-          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-medium">✓ ${cell.text}</span>`;
-        }
-        if (cell.type === 'warn') {
-          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-xs font-medium">! ${cell.text}</span>`;
-        }
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-xs font-medium">✕ ${cell.text}</span>`;
-      }
-
-      tbody.innerHTML = rows.map(r => `
-        <tr class="hover:bg-slate-50/80 transition">
-          <td class="py-3 pr-4">
-            <div class="font-bold text-slate-900">${r.day}</div>
-            <div class="text-xs text-teal-700 font-medium">${r.plan}</div>
-          </td>
-          <td class="py-3 px-2 text-center">${renderCell(r.mlk)}</td>
-          <td class="py-3 px-2 text-center">${renderCell(r.uca)}</td>
-          <td class="py-3 px-2 text-center">${renderCell(r.arts)}</td>
-          <td class="py-3 px-2 text-center">${renderCell(r.afterHrs)}</td>
-          <td class="py-3 px-2 text-center">${renderCell(r.extHrs)}</td>
-          <td class="py-3 pl-2 text-center">${renderCell(r.rock)}</td>
-        </tr>
-      `).join('');
-    }
-
-    // Update Sandbox UI & Live Summary
-    function renderSandbox() {
-      const activeClass = 'bg-teal-50 border-teal-500 text-teal-950 ring-1 ring-teal-500';
-      const inactiveClass = 'bg-white border-slate-200 text-slate-700 hover:border-slate-300';
-
-      function styleBtn(id, isActive) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.className = el.className
-          .replace(activeClass, '')
-          .replace(inactiveClass, '')
-          .trim() + ' ' + (isActive ? activeClass : inactiveClass);
-      }
-
-      styleBtn('opt-sun-ak', state.sundayPark === 'ak');
-      styleBtn('opt-sun-hs', state.sundayPark === 'hs');
-      styleBtn('opt-univ-usf', state.universalScope === 'usf');
-      styleBtn('opt-univ-p2p', state.universalScope === 'p2p');
-      styleBtn('opt-univ-epic', state.universalScope === 'epic');
-      styleBtn('opt-ll-yes', state.lineStrategy === 'll');
-      styleBtn('opt-ll-no', state.lineStrategy === 'standby');
-      styleBtn('opt-pace-rope', state.morningPace === 'ropedrop');
-      styleBtn('opt-pace-relaxed', state.morningPace === 'relaxed');
-
-      const sunText = state.sundayPark === 'ak' ? "Disney's Animal Kingdom" : "Disney's Hollywood Studios";
-      const univMap = {
-        usf: 'Universal Studios Florida only',
-        p2p: 'Universal Park-to-Park (Studios + Islands of Adventure)',
-        epic: 'Universal Epic Universe'
+      // ==================== APPLICATION STATE ====================
+      const state = {
+        topTab: 'overview',         // 'overview' | 'per-day'
+        dayTab: 'tue',              // 'sun' | 'tue' | 'wed' | 'thu'
+        partyDrawerOpen: true,
+        dayFilter: 'all',           // 'all' | 'park' | 'rest'
+        sundayPark: 'ak',           // 'ak' | 'hs'
+        uniTicket: 'usf',           // 'usf' | 'p2p' | 'epic'
+        lineStrategy: 'll-rope',    // 'll-rope' | 'standby-rope' | 'relaxed'
+        mkPath: 'll',               // 'll' | 'standby'
+        mkCrew: 'all',              // 'all' | 'whole' | 'thrill' | 'gentle'
+        epcotPath: 'll',            // 'll' | 'standby'
+        epcotCrew: 'all',           // 'all' | 'whole' | 'thrill' | 'gentle'
+        expandedDays: new Set(['sun-17', 'tue-19', 'wed-20'])
       };
-      const lineText = state.lineStrategy === 'll'
-        ? 'using Lightning Lane Multi Pass / Universal Express'
-        : 'using standby lines only (no paid skip-the-line passes)';
-      const paceText = state.morningPace === 'ropedrop'
-        ? 'arriving 30–45 minutes early for Rope Drop'
-        : 'taking a relaxed morning start';
 
-      document.getElementById('preferencesSummaryText').innerHTML =
-        `<strong>Sunday (Jan 17):</strong> ${sunText} &bull; ` +
-        `<strong>Thursday (Jan 21):</strong> ${univMap[state.universalScope]} &bull; ` +
-        `<strong>Strategy:</strong> ${lineText}, ${paceText}.`;
-    }
+      // ==================== DATA: SCHEDULE ====================
+      function getScheduleData() {
+        const isAK = state.sundayPark === 'ak';
+        return [
+          {
+            id: 'sat-16',
+            dow: 'Sat', date: 'Jan 16',
+            title: 'Travel / Arrival Day',
+            category: 'rest', cardClass: 'type-travel',
+            badges: [{ text: 'Travel Day', cls: 'badge-slate' }, { text: 'No Parks Booked', cls: 'badge-slate' }],
+            rationale: 'Keep arrival day free of park tickets. Settle into the Airbnb, grab groceries/breakfast items, and get an early night. Reminder: If using Lightning Lane Multi Pass for Tuesday Magic Kingdom, your off-site 3-day booking window opens today at 7:00 AM ET!',
+            wholeGroup: 'Airbnb check-in, pool time, grocery run, and early bedtime.'
+          },
+          {
+            id: 'sun-17',
+            dow: 'Sun', date: 'Jan 17',
+            title: isAK ? "Park Day 1 — Disney's Animal Kingdom" : "Park Day 1 — Disney's Hollywood Studios",
+            category: 'park', cardClass: 'type-park',
+            jumpDay: 'sun', linkLabel: 'View Sunday Context &rarr;', linkCls: 'subtle',
+            badges: [
+              { text: 'Park Day 1', cls: 'badge-blue' },
+              { text: 'MLK Weekend', cls: 'badge-rose' },
+              { text: isAK ? 'Best Crowd Absorption' : 'Higher Holiday Waits', cls: isAK ? 'badge-teal' : 'badge-amber' }
+            ],
+            rationale: isAK
+              ? "Must visit a park on your first full day, and MLK Weekend + UCA/UDA College Nationals + Festival of the Arts opening weekend make MK and EPCOT very busy. Animal Kingdom absorbs holiday crowds best with wide paths and an earlier close. Note: DinoLand U.S.A. / DINOSAUR are permanently closed."
+              : "Hollywood Studios is a fun alternative if your kids strongly prefer Toy Story, Star Wars, and Frozen over animals. Expect heavier MLK Weekend lines and more 2+2 adult split blocks; Lightning Lane Multi Pass is strongly recommended.",
+            wholeGroup: isAK
+              ? "Kilimanjaro Safaris, Na'vi River Journey, Festival of the Lion King, Finding Nemo show, animal trails."
+              : "Mickey & Minnie's Runaway Railway, Toy Story Mania!, Alien Swirling Saucers (32\"), Frozen Sing-Along, Disney Jr. shows.",
+            thrill: isAK
+              ? "Avatar Flight of Passage (44\") & Expedition Everest (44\")."
+              : "Rock 'n' Roller Coaster (48\"), Tower of Terror (40\"), Rise of the Resistance (40\"), Slinky Dog Dash (38\"), Smugglers Run (38\").",
+            gentle: isAK
+              ? "Affection Section petting zoo, Gorilla Falls / Maharajah Jungle Trek, Wilderness Explorers."
+              : "Disney Jr. Play & Dance, Vacation Fun short, Toy Story Land snacks."
+          },
+          {
+            id: 'mon-18',
+            dow: 'Mon', date: 'Jan 18',
+            title: 'Rest Day #1 — Airbnb Pool & Recharge',
+            category: 'rest', cardClass: 'type-rest',
+            badges: [{ text: 'Rest Day #1', cls: 'badge-emerald' }, { text: 'Dodges MLK Day Peak', cls: 'badge-teal' }],
+            rationale: "Completely bypasses MLK Day peak crowds, Magic Kingdom's Monday After Hours (7:00 PM entry surge), and EPCOT's Monday Extended Evening Hours.",
+            wholeGroup: 'Sleep in, Airbnb pool, relaxed lunch, and recharge before the Tue–Thu park stretch.'
+          },
+          {
+            id: 'tue-19',
+            dow: 'Tue', date: 'Jan 19',
+            title: 'Park Day 2 — Magic Kingdom',
+            category: 'park', cardClass: 'type-mk',
+            jumpDay: 'tue', linkLabel: 'Open Tuesday MK Ride Plan &rarr;', linkCls: 'primary',
+            badges: [
+              { text: 'Park Day 2', cls: 'badge-indigo' },
+              { text: 'Lowest-Crowd MK Day', cls: 'badge-emerald' },
+              { text: 'Ride Plan Ready', cls: 'badge-purple' }
+            ],
+            rationale: 'Post-holiday crowd drop with no special evening events (no After Hours or Extended Evening Hours)—typically the lowest-crowd Magic Kingdom day of the week.',
+            wholeGroup: "Peter Pan's Flight, Jungle Cruise, Winnie the Pooh, it's a small world, Dumbo, Buzz Lightyear, PeopleMover, Haunted Mansion.",
+            thrill: "TRON Lightcycle / Run (48\"), Space Mountain (44\"), Tiana's Bayou Adventure (40\"), Big Thunder Mountain (38\"), Seven Dwarfs Mine Train (38\").",
+            gentle: "Dumbo indoor AC playground, Under the Sea, Barnstormer (35\"), PhilharMagic, Mad Tea Party."
+          },
+          {
+            id: 'wed-20',
+            dow: 'Wed', date: 'Jan 20',
+            title: 'Park Day 3 — EPCOT',
+            category: 'park', cardClass: 'type-epcot',
+            jumpDay: 'wed', linkLabel: 'Open Wednesday EPCOT Ride Plan &rarr;', linkCls: 'teal',
+            badges: [
+              { text: 'Park Day 3', cls: 'badge-teal' },
+              { text: 'Festival of the Arts', cls: 'badge-purple' },
+              { text: 'Ride Plan Ready', cls: 'badge-emerald' }
+            ],
+            rationale: "Calm midweek Festival of the Arts day; avoids Magic Kingdom's Wednesday Extended Evening Hours and EPCOT's Thursday After Hours. Serves as a lighter middle day during the Tue–Thu 3-day park streak.",
+            wholeGroup: "Frozen Ever After, Remy's Ratatouille Adventure, The Seas with Nemo, Journey of Water (Moana), Soarin' Across America, Living with the Land, Gran Fiesta Tour.",
+            thrill: "Guardians of the Galaxy: Cosmic Rewind (42\"), Test Track (40\"), Mission: SPACE (40\" Green / 44\" Orange).",
+            gentle: "Spaceship Earth, Seas Aquarium & Turtle Talk with Crush, Journey Into Imagination with Figment, ImageWorks play area, Kidcot stops."
+          },
+          {
+            id: 'thu-21',
+            dow: 'Thu', date: 'Jan 21',
+            title: 'Park Day 4 — Universal Studios',
+            category: 'park', cardClass: 'type-park',
+            jumpDay: 'thu', linkLabel: 'View Thursday Context &rarr;', linkCls: 'subtle',
+            badges: [
+              { text: 'Park Day 4', cls: 'badge-blue' },
+              { text: 'Low Midweek Crowds', cls: 'badge-emerald' },
+              { text: 'Avoids Rock the Universe', cls: 'badge-teal' }
+            ],
+            rationale: "Low midweek crowds and completely clear of Friday's Rock the Universe early closure and youth-group surge.",
+            wholeGroup: "DreamWorks Land, Minion Land, E.T. Adventure (34\"), Kang & Kodos, Diagon Alley.",
+            thrill: "Revenge of the Mummy (48\"), Escape from Gringotts (42\"), TRANSFORMERS (40\"), The Simpsons (40\"), MEN IN BLACK (42\").",
+            gentle: "DreamWorks interactive play zones, Trolls Trollercoaster (mild 36\"), Animal Actors on Location!."
+          },
+          {
+            id: 'fri-22',
+            dow: 'Fri', date: 'Jan 22',
+            title: 'Rest Day #2 — Pack & Relax',
+            category: 'rest', cardClass: 'type-rest',
+            badges: [{ text: 'Rest Day #2', cls: 'badge-emerald' }, { text: 'Packing Day', cls: 'badge-slate' }, { text: 'Dodges Rock the Universe', cls: 'badge-teal' }],
+            rationale: "Pool time and stress-free packing before Saturday travel; also dodges Friday local crowds and Universal's Rock the Universe.",
+            wholeGroup: 'Relaxed Airbnb morning, packing suitcases, farewell family dinner, and early bedtime.'
+          },
+          {
+            id: 'sat-23',
+            dow: 'Sat', date: 'Jan 23',
+            title: 'Travel / Departure Day',
+            category: 'rest', cardClass: 'type-travel',
+            badges: [{ text: 'Travel Day', cls: 'badge-slate' }, { text: 'Heading Home', cls: 'badge-slate' }],
+            rationale: 'Nothing booked—Airbnb checkout and travel home.',
+            wholeGroup: 'Final pack-up, checkout, and travel home.'
+          }
+        ];
+      }
 
-    // Event Handlers
-    function setFilter(filter) {
-      state.filter = filter;
-      ['all', 'park', 'rest-travel'].forEach(f => {
-        const btn = document.getElementById(`filter-${f}`);
-        if (f === filter) {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm cursor-pointer';
-        } else {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+      // ==================== DATA: MAGIC KINGDOM TIMELINES ====================
+      const mkPathA = [
+        {
+          time: '8:15–9:00 AM',
+          title: 'TTC Arrival & Main Street Rope Drop (ALL 9)',
+          tag: 'Off-Site Arrival',
+          type: 'whole',
+          details: 'Park at the Transportation & Ticket Center by <strong>8:15 AM</strong>, take the Monorail or Ferry, and line up for the 9:00 AM off-site opening.'
+        },
+        {
+          time: '9:00–9:50 AM',
+          title: 'Whole Group — Rope Drop & Early LL Unlocker',
+          tag: 'LL Tier 2 Burner',
+          type: 'whole',
+          details: 'Start at <strong>Jungle Cruise</strong> (standby if not pre-booked) or <strong>Magic Carpets</strong>, then tap into your early <strong>Haunted Mansion LL (~9:30 AM)</strong> &rarr; immediately book your next Tier 1 LL (<em>Big Thunder Mountain</em> or <em>Tiana\'s Bayou Adventure</em> for Thrill Crew).'
+        },
+        {
+          time: '9:50–11:15 AM',
+          title: 'Whole Group — Fantasyland Classics',
+          tag: 'Lightning Lane',
+          type: 'whole',
+          details: 'Ride <strong>Peter Pan\'s Flight (LL)</strong>, <strong>"it\'s a small world"</strong>, <strong>The Many Adventures of Winnie the Pooh</strong>, and <strong>Prince Charming Regal Carrousel</strong>.'
+        },
+        {
+          time: '11:15 AM–12:15 PM',
+          title: '2+2 Split Block #1 — Frontierland vs. Storybook Circus',
+          tag: '2+2 Adult Split',
+          type: 'split',
+          thrill: '<strong>Big Thunder Mountain Railroad (LL)</strong> + <strong>Tiana\'s Bayou Adventure (LL)</strong>.',
+          gentle: '<strong>Dumbo the Flying Elephant</strong> (indoor AC circus playground!), <strong>Under the Sea – Journey of the Little Mermaid</strong>, and <strong>The Barnstormer</strong> (optional mild 35" starter coaster).'
+        },
+        {
+          time: '12:15–1:30 PM',
+          title: 'Whole Group — Lunch & Midday Reset',
+          tag: 'Indoor AC Break',
+          type: 'whole',
+          details: 'Mobile-order indoor AC lunch (<em>Columbia Harbour House</em> or <em>Cosmic Ray\'s</em>). <strong>Stamina Option:</strong> Head back to the Airbnb from 1:30&ndash;3:30 PM if the 5-year-olds need a nap/pool reset.'
+        },
+        {
+          time: '1:30–2:45 PM',
+          title: 'Whole Group — Tomorrowland Classics',
+          tag: 'Lightning Lane',
+          type: 'whole',
+          details: 'Ride <strong>Buzz Lightyear\'s Space Ranger Spin (LL)</strong>, <strong>Tomorrowland Transit Authority PeopleMover</strong>, and <strong>Monsters, Inc. Laugh Floor</strong>.'
+        },
+        {
+          time: '2:45–4:00 PM',
+          title: '2+2 Split Block #2 — Tomorrowland Thrills',
+          tag: '2+2 Adult Split',
+          type: 'split',
+          thrill: '<strong>Space Mountain (LL)</strong> + <strong>TRON Lightcycle / Run</strong> (Single Pass or standby).',
+          gentle: '<strong>Mickey\'s PhilharMagic</strong> (3D AC show), <strong>Mad Tea Party</strong>, and <strong>Tomorrowland Speedway</strong>.'
+        },
+        {
+          time: '4:00–6:00 PM',
+          title: 'Whole Group — Parade, Rolling LLs & Early Dinner',
+          tag: 'Rolling LLs',
+          type: 'whole',
+          details: 'Enjoy Dole Whip snacks, re-rides via rolling LLs, and an early dinner before evening crowds build.'
+        },
+        {
+          time: '6:00–8:30 PM',
+          title: 'Evening Finale & Fireworks',
+          tag: 'Flexible Evening',
+          type: 'split',
+          thrill: '<strong>Seven Dwarfs Mine Train</strong> (Single Pass or evening wait dip), then <strong>Happily Ever After</strong> fireworks.',
+          gentle: 'Lit-up <strong>Dumbo / Small World</strong> and <strong>Happily Ever After</strong> fireworks—or head back to the Airbnb early before Wednesday EPCOT.'
         }
+      ];
+
+      const mkPathB = [
+        {
+          time: '8:15–9:00 AM',
+          title: 'TTC Arrival & Smart Off-Site Rope Drop (ALL 9)',
+          tag: 'Standby Rope Drop',
+          type: 'whole',
+          details: 'Arrive at TTC by <strong>8:15 AM</strong>. Skip Fantasyland headliners (already 40+ min from Resort Early Entry) and head left to Adventureland.'
+        },
+        {
+          time: '9:00–9:50 AM',
+          title: 'Whole Group — Adventureland & Liberty Square',
+          tag: 'Low Morning Waits',
+          type: 'whole',
+          details: 'Ride <strong>Jungle Cruise</strong> first (critical since Pirates is closed), then <strong>Haunted Mansion</strong>, then <strong>"it\'s a small world"</strong>.'
+        },
+        {
+          time: '9:50–11:00 AM',
+          title: '2+2 Split Block #1 — Morning Thrills vs. Gentle Classics',
+          tag: '2+2 Adult Split',
+          type: 'split',
+          thrill: '<strong>Big Thunder Mountain Railroad</strong> + <strong>Tiana\'s Bayou Adventure</strong> before midday lines peak.',
+          gentle: '<strong>Magic Carpets of Aladdin</strong>, <strong>Winnie the Pooh</strong>, and <strong>Dumbo</strong> (indoor AC playground).'
+        },
+        {
+          time: '11:00 AM–12:15 PM',
+          title: 'Whole Group — High-Capacity & Indoor AC',
+          tag: 'Beat-the-Peak',
+          type: 'whole',
+          details: '<strong>Under the Sea – Journey of the Little Mermaid</strong>, <strong>Mickey\'s PhilharMagic</strong>, and <strong>Prince Charming Regal Carrousel</strong>.'
+        },
+        {
+          time: '12:15–1:30 PM',
+          title: 'Whole Group — Lunch & Peak-Queue Dodge',
+          tag: 'Midday Reset',
+          type: 'whole',
+          details: 'Eat upstairs at <em>Columbia Harbour House</em> or take a 2-hour Airbnb break during peak standby queues.'
+        },
+        {
+          time: '1:30–3:15 PM',
+          title: 'Whole Group — Tomorrowland Low-Wait Fillers',
+          tag: 'High-Capacity',
+          type: 'whole',
+          details: '<strong>PeopleMover</strong>, <strong>Monsters, Inc. Laugh Floor</strong>, <strong>Buzz Lightyear\'s Space Ranger Spin</strong>, and <strong>Enchanted Tiki Room</strong>.'
+        },
+        {
+          time: '3:15–4:30 PM',
+          title: '2+2 Split Block #2 — Parade-Time Wait Dip',
+          tag: 'Parade Lull',
+          type: 'split',
+          thrill: '<strong>Space Mountain</strong> + <strong>TRON Lightcycle / Run</strong> (lines soften during the afternoon parade).',
+          gentle: 'Watch the <strong>Festival of Fantasy Parade</strong> + <strong>Mad Tea Party</strong> + <strong>The Barnstormer</strong>.'
+        },
+        {
+          time: '4:30–6:00 PM',
+          title: 'Whole Group — Dinner & Peter Pan Dip',
+          tag: 'Late-Afternoon Dip',
+          type: 'whole',
+          details: 'Early dinner, then <strong>Peter Pan\'s Flight</strong> during the late-afternoon wait dip.'
+        },
+        {
+          time: '6:00–8:30 PM',
+          title: 'Evening Finale & Fireworks Drop-Off',
+          tag: 'Fireworks Dip',
+          type: 'split',
+          thrill: 'Hit <strong>Seven Dwarfs Mine Train</strong> during fireworks or right before park close (shortest standby wait of the day).',
+          gentle: 'Enjoy lit-up <strong>Dumbo / Small World</strong> or head back to the Airbnb early to rest for EPCOT.'
+        }
+      ];
+
+      // ==================== DATA: EPCOT TIMELINES ====================
+      const epcotPathA = [
+        {
+          time: '8:30–9:00 AM',
+          title: 'Main Entrance Arrival & Rope Drop (ALL 9)',
+          tag: 'Main Entrance',
+          type: 'whole',
+          details: 'Park at the <strong>Main Entrance</strong>, clear security, and line up by <strong>8:30 AM</strong> for the 9:00 AM off-site opening.'
+        },
+        {
+          time: '9:00–9:50 AM',
+          title: '2+2 Split Block #1 — World Discovery vs. The Seas',
+          tag: '2+2 Adult Split',
+          type: 'split',
+          thrill: 'Rope-drop <strong>Test Track</strong> (40", right near Front Gate; target ~25&ndash;35 min standby before it climbs to 60+ min).',
+          gentle: 'Walk onto <strong>The Seas with Nemo &amp; Friends</strong> + explore the aquarium + <strong>Turtle Talk with Crush</strong>.'
+        },
+        {
+          time: '9:50–10:15 AM',
+          title: 'LL #1 Tap-In & Unlock Tier 1 (ALL 9)',
+          tag: 'LL Tier 2 Burner',
+          type: 'whole',
+          details: 'Reunite for <strong>Spaceship Earth</strong> (LL Tier 2 burner). Immediately upon tapping in, book <strong>Frozen Ever After</strong> via Multi Pass for early afternoon!'
+        },
+        {
+          time: '10:15–11:30 AM',
+          title: 'The Land Pavilion Together (ALL 9)',
+          tag: 'Lightning Lane + AC',
+          type: 'whole',
+          details: 'Ride <strong>Soarin\' Across America</strong> (40", LL Tier 2 — gentle flight simulator) + <strong>Living with the Land</strong> (relaxing boat ride). Early lunch/snack at <em>Sunshine Seasons</em>.'
+        },
+        {
+          time: '11:30 AM–12:30 PM',
+          title: '2+2 Split Block #2 — Guardians vs. Moana & Figment',
+          tag: '2+2 Adult Split',
+          type: 'split',
+          thrill: 'Redeem <strong>Guardians of the Galaxy: Cosmic Rewind</strong> (42", LL Single Pass — ~15&ndash;20 min wait). Intense rotating coaster.',
+          gentle: 'Walk through <strong>Journey of Water, Inspired by Moana</strong> + <strong>Journey Into Imagination with Figment</strong> + <strong>ImageWorks</strong> indoor play area.'
+        },
+        {
+          time: '12:30–2:30 PM',
+          title: 'World Showcase East & Festival of the Arts (ALL 9)',
+          tag: 'Unlocked Tier 1 LL',
+          type: 'whole',
+          details: 'Stroll into Mexico (<strong>Gran Fiesta Tour</strong> boat ride) &rarr; Norway (<strong>Frozen Ever After</strong> via unlocked LLMP) &rarr; <strong>Festival of the Arts</strong> food booths, <strong>Paint-by-Numbers</strong> mural, and <strong>Figment scavenger hunt</strong>.'
+        },
+        {
+          time: '2:30–4:15 PM',
+          title: 'France Pavilion & Afternoon Treat (ALL 9)',
+          tag: 'Pre-Booked Tier 1 LL',
+          type: 'whole',
+          details: 'Redeem <strong>Remy\'s Ratatouille Adventure</strong> (LL Tier 1). Grab pastries/ice cream in France, watch <strong>Chalk Art</strong> artists, and collect Kidcot Fun Stops.'
+        },
+        {
+          time: '4:15–6:30 PM',
+          title: 'Bonus Rides, Dinner & Optional Early Exit (ALL 9)',
+          tag: 'Flexible Evening',
+          type: 'whole',
+          details: 'Use rolling LLs (or optional <strong>Mission: SPACE Green</strong> for interested kids). Dinner at <em>Regal Eagle Smokehouse</em> or Festival booths (note: Rose &amp; Crown is closed). <strong>Pacing tip:</strong> Exit around 6:30&ndash;7:00 PM to rest for Universal, or stay for 9:00 PM Luminous fireworks.'
+        }
+      ];
+
+      const epcotPathB = [
+        {
+          time: '8:30–9:00 AM',
+          title: 'Main Entrance Arrival & Rope Drop (ALL 9)',
+          tag: 'Main Entrance',
+          type: 'whole',
+          details: 'Arrive by <strong>8:30 AM</strong> to be near the front of the 9:00 AM off-site pack.'
+        },
+        {
+          time: '9:00–10:15 AM',
+          title: '2+2 Split Block #1 — Guardians Standby vs. Front Walk-Ons',
+          tag: '2+2 Adult Split',
+          type: 'split',
+          thrill: 'Walk briskly to <strong>Guardians of the Galaxy: Cosmic Rewind</strong> (42"). Typical 9:00 AM standby is ~50&ndash;70 min—shorter than midday peaks of 80&ndash;105 min.',
+          gentle: 'Knock out <strong>Spaceship Earth</strong> + <strong>The Seas with Nemo &amp; Friends</strong> + <strong>Aquarium</strong> + <strong>Turtle Talk with Crush</strong>.'
+        },
+        {
+          time: '10:15–11:45 AM',
+          title: 'Moana & The Land Pavilion Together (ALL 9)',
+          tag: 'Standby + AC',
+          type: 'whole',
+          details: 'Walk through <strong>Journey of Water (Moana)</strong>, then ride <strong>Living with the Land</strong> (~15&ndash;20 min) and <strong>Soarin\' Across America</strong> (~30&ndash;40 min). Early lunch at <em>Sunshine Seasons</em>.'
+        },
+        {
+          time: '11:45 AM–2:15 PM',
+          title: 'World Showcase East & Festival of the Arts (ALL 9)',
+          tag: 'Festival + Standby',
+          type: 'whole',
+          details: 'Ride <strong>Gran Fiesta Tour</strong> (~10 min), enjoy Festival food booths, <strong>Paint-by-Numbers</strong> mural, and <strong>Figment Scavenger Hunt</strong>. Ride <strong>Frozen Ever After</strong> standby (~45&ndash;60 min on a calm Jan Wednesday).'
+        },
+        {
+          time: '2:15–3:45 PM',
+          title: '2+2 Split Block #2 — Test Track vs. Imagination Pavilion',
+          tag: '2+2 Adult Split',
+          type: 'split',
+          thrill: 'Standby for <strong>Test Track</strong> (~50&ndash;65 min) or <strong>Mission: SPACE</strong>.',
+          gentle: '<strong>Journey Into Imagination with Figment</strong> (~15 min) + <strong>ImageWorks</strong> play area + <strong>Kidcot</strong> stops &amp; Chalk Art.'
+        },
+        {
+          time: '3:45–6:30 PM',
+          title: 'World Showcase West & Dinner (ALL 9)',
+          tag: 'Relaxed Stroll',
+          type: 'whole',
+          details: 'Stroll through Canada, UK, and France; dinner at <em>Les Halles</em> or <em>Regal Eagle Smokehouse</em> (Rose &amp; Crown is closed).'
+        },
+        {
+          time: '6:30–8:00 PM',
+          title: 'Evening Remy\'s Dip & Exit (ALL 9)',
+          tag: 'Evening Wait Dip',
+          type: 'whole',
+          details: 'Ride <strong>Remy\'s Ratatouille Adventure</strong> in the early evening when waits soften (~45&ndash;60 min). Optional: stay for 9:00 PM Luminous fireworks, or head back to the Airbnb.'
+        }
+      ];
+
+      // ==================== RENDER: SCHEDULE ====================
+      function renderSchedule() {
+        const container = document.getElementById('scheduleContainer');
+        const days = getScheduleData().filter(d => state.dayFilter === 'all' || d.category === state.dayFilter);
+
+        container.innerHTML = days.map(day => {
+          const isOpen = state.expandedDays.has(day.id);
+          const badgesHtml = day.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join('');
+          const linkBtn = day.jumpDay
+            ? `<button type="button" class="btn-day-link ${day.linkCls} no-print" data-jump-day="${day.jumpDay}">${day.linkLabel}</button>`
+            : '';
+
+          return `
+            <article class="day-card ${day.cardClass}">
+              <button type="button" class="day-header" data-toggle-day="${day.id}" aria-expanded="${isOpen}">
+                <div class="day-header-left">
+                  <div class="date-box">
+                    <span class="dow">${day.dow}</span>
+                    <span class="dt">${day.date}</span>
+                  </div>
+                  <div class="day-title-group">
+                    <h3>${day.title}</h3>
+                    <div class="day-badges">${badgesHtml}</div>
+                  </div>
+                </div>
+                <span class="chevron ${isOpen ? 'open' : ''}">&#9662;</span>
+              </button>
+              <div class="day-body ${isOpen ? '' : 'hidden'}">
+                <div class="rationale-box"><strong>Why This Day Works:</strong> ${day.rationale}</div>
+                <div class="split-preview-grid">
+                  <div class="mini-box whole">
+                    <span class="mini-box-label">Whole Group (All 9)</span>
+                    ${day.wholeGroup}
+                  </div>
+                  ${day.thrill ? `<div class="mini-box thrill"><span class="mini-box-label">Thrill Crew (53"&ndash;57")</span>${day.thrill}</div>` : ''}
+                  ${day.gentle ? `<div class="mini-box gentle"><span class="mini-box-label">Gentle Crew (43")</span>${day.gentle}</div>` : ''}
+                </div>
+                ${linkBtn}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ==================== RENDER: CROWD RADAR ====================
+      function renderRadar() {
+        const isAK = state.sundayPark === 'ak';
+        const rows = [
+          {
+            event: 'MLK Holiday Weekend', dates: 'Sat, Jan 16 – Mon, Jan 18', parks: 'All Orlando Parks',
+            status: 'Managed', cls: 'badge-amber',
+            plan: isAK
+              ? 'Sun Jan 17 at Animal Kingdom (best crowd absorption); Mon Jan 18 is Rest Day #1.'
+              : 'Sun Jan 17 at Hollywood Studios (use LL Multi Pass + early arrival); Mon Jan 18 is Rest Day #1.'
+          },
+          {
+            event: 'UCA & UDA College Cheerleading & Dance Nationals', dates: 'Fri, Jan 15 – Sun, Jan 17', parks: 'Walt Disney World',
+            status: 'Managed', cls: 'badge-amber',
+            plan: 'Avoids Magic Kingdom & EPCOT on Sunday; college teams depart by Monday/Tuesday.'
+          },
+          {
+            event: 'EPCOT International Festival of the Arts', dates: 'Opens Fri, Jan 15', parks: 'EPCOT',
+            status: 'Avoided Peak', cls: 'badge-emerald',
+            plan: 'Skips busy Fri–Mon opening weekend and visits EPCOT on calm midweek Wed, Jan 20.'
+          },
+          {
+            event: 'Disney After Hours (7:00 PM Entry Surge)', dates: 'Mon, Jan 18 (MK) & Thu, Jan 21 (EPCOT)', parks: 'MK / EPCOT',
+            status: 'Avoided', cls: 'badge-emerald',
+            plan: 'MK is on Tue, Jan 19 and EPCOT is on Wed, Jan 20—zero overlap with 7:00 PM surges.'
+          },
+          {
+            event: 'Extended Evening Hours (Deluxe Resorts)', dates: 'Mon, Jan 18 (EPCOT) & Wed, Jan 20 (MK)', parks: 'EPCOT / MK',
+            status: 'Avoided', cls: 'badge-emerald',
+            plan: 'Off-site guests do not get this perk; our schedule avoids both parks on those exact days.'
+          },
+          {
+            event: "Universal's Rock the Universe", dates: 'Fri, Jan 22 – Sat, Jan 23', parks: 'Universal Studios FL',
+            status: 'Avoided', cls: 'badge-emerald',
+            plan: 'Universal is scheduled on Thu, Jan 21; Fri, Jan 22 is Rest Day #2 for packing.'
+          },
+          {
+            event: 'Notable Jan 2027 Refurbishments', dates: 'Ongoing Jan 2027', parks: 'MK, EPCOT & AK',
+            status: 'Note', cls: 'badge-purple',
+            plan: 'MK: Pirates of the Caribbean (closed Jan 11–end of 2027) & Carousel of Progress (closed until late Spring 2027). EPCOT: Rose & Crown (closed Jan 11). AK: DinoLand U.S.A. / DINOSAUR permanently closed.'
+          }
+        ];
+
+        document.getElementById('radarTableBody').innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${r.event}</strong></td>
+            <td>${r.dates}</td>
+            <td>${r.parks}</td>
+            <td><span class="badge ${r.cls}">${r.status}</span></td>
+            <td>${r.plan}</td>
+          </tr>
+        `).join('');
+      }
+
+      // ==================== RENDER: TIMELINE HELPER ====================
+      function renderTimeline(containerId, items, isLL, crewFilter) {
+        const filtered = crewFilter === 'whole' ? items.filter(i => i.type === 'whole') : items;
+        const showThrill = crewFilter === 'all' || crewFilter === 'thrill';
+        const showGentle = crewFilter === 'all' || crewFilter === 'gentle';
+        const pillCls = isLL ? 'll' : 'standby';
+        const badgeCls = isLL ? 'badge-indigo' : 'badge-emerald';
+
+        document.getElementById(containerId).innerHTML = filtered.map((item, idx) => {
+          let bodyHtml = '';
+          if (item.type === 'whole') {
+            bodyHtml = `<p class="block-desc">${item.details}</p>`;
+          } else {
+            const singleCol = !(showThrill && showGentle);
+            bodyHtml = `
+              <div class="split-grid ${singleCol ? 'single-col' : ''}">
+                ${showThrill ? `
+                  <div class="split-card thrill">
+                    <div class="split-card-title">&#9889; Thrill Crew (2 Adults + 8yo, 8yo, 6yo)</div>
+                    <div>${item.thrill}</div>
+                  </div>
+                ` : ''}
+                ${showGentle ? `
+                  <div class="split-card gentle">
+                    <div class="split-card-title">&#10024; Gentle Crew (2 Adults + Two 5yos)</div>
+                    <div>${item.gentle}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }
+
+          return `
+            <div class="time-block">
+              <div class="time-col">
+                <span class="time-pill ${pillCls}">${item.time}</span>
+                <span class="step-label">Block ${idx + 1} of ${filtered.length}</span>
+              </div>
+              <div>
+                <div class="block-head">
+                  <h4>${item.title}</h4>
+                  <span class="badge ${badgeCls}">${item.tag}</span>
+                </div>
+                ${bodyHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==================== RENDER: MAGIC KINGDOM ====================
+      function renderMK() {
+        const isLL = state.mkPath === 'll';
+
+        document.querySelectorAll('[data-mk-path]').forEach(btn => {
+          const val = btn.getAttribute('data-mk-path');
+          btn.className = 'seg-btn' + (val === state.mkPath ? (val === 'll' ? ' active-ll' : ' active-standby') : '');
+        });
+
+        document.querySelectorAll('[data-mk-crew]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-mk-crew') === state.mkCrew);
+        });
+
+        const bp = document.getElementById('mkBlueprintBox');
+        if (isLL) {
+          bp.innerHTML = `
+            <div class="blueprint-box">
+              <div class="blueprint-header">
+                <h3>Path A Pre-Booking Blueprint (Off-Site 3-Day Window)</h3>
+                <span class="badge badge-purple">Book Sat, Jan 16 at 7:00 AM ET</span>
+              </div>
+              <div class="blueprint-grid">
+                <div class="bp-item">
+                  <span class="bp-tag">Tier 1 Pick (All 9)</span>
+                  <strong>Peter Pan's Flight OR Jungle Cruise</strong>
+                  Aim for mid-morning; rope-drop whichever one you didn't pre-book.
+                </div>
+                <div class="bp-item">
+                  <span class="bp-tag">Tier 2 #1 ("Early Burner")</span>
+                  <strong>Haunted Mansion (9:15–10:15 AM)</strong>
+                  Tap in early to unlock rolling Tier 1 picks (Big Thunder / Tiana's)!
+                </div>
+                <div class="bp-item">
+                  <span class="bp-tag">Tier 2 #2 (All 9)</span>
+                  <strong>Buzz Lightyear OR Winnie the Pooh</strong>
+                  Great afternoon LL pick for all 9 guests together.
+                </div>
+                <div class="bp-item">
+                  <span class="bp-tag">Optional Single Pass (5 Thrill Crew Only)</span>
+                  <strong>TRON (48") &amp;/or Seven Dwarfs (38")</strong>
+                  Buy only for the 5 Thrill Crew guests to save money.
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          bp.innerHTML = `
+            <div class="blueprint-box standby-theme">
+              <div class="blueprint-header">
+                <h3>Path B Core Strategy — Standby Only (No Paid Passes)</h3>
+                <span class="badge badge-emerald">$0 Paid Passes</span>
+              </div>
+              <p class="block-desc">
+                Since off-site guests do not get 8:30 AM Early Entry, rope drop <strong>Adventureland/Liberty Square</strong> first (Jungle Cruise &rarr; Haunted Mansion), use indoor AC shows &amp; high-capacity rides from <strong>11:30 AM&ndash;3:00 PM</strong>, and save major coasters for the <strong>parade lull</strong> or <strong>fireworks drop-off</strong>.
+              </p>
+            </div>
+          `;
+        }
+
+        renderTimeline('mkTimeline', isLL ? mkPathA : mkPathB, isLL, state.mkCrew);
+      }
+
+      // ==================== RENDER: EPCOT ====================
+      function renderEpcot() {
+        const isLL = state.epcotPath === 'll';
+
+        document.querySelectorAll('[data-epcot-path]').forEach(btn => {
+          const val = btn.getAttribute('data-epcot-path');
+          btn.className = 'seg-btn' + (val === state.epcotPath ? (val === 'll' ? ' active-ll' : ' active-standby') : '');
+        });
+
+        document.querySelectorAll('[data-epcot-crew]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-epcot-crew') === state.epcotCrew);
+        });
+
+        const bp = document.getElementById('epcotBlueprintBox');
+        if (isLL) {
+          bp.innerHTML = `
+            <div class="blueprint-box">
+              <div class="blueprint-header">
+                <h3>Path A Pre-Booking Blueprint (Off-Site 3-Day Window)</h3>
+                <span class="badge badge-purple">Book Sun, Jan 17 at 7:00 AM ET</span>
+              </div>
+              <div class="blueprint-grid">
+                <div class="bp-item">
+                  <span class="bp-tag">Tier 1 Pick (All 9)</span>
+                  <strong>Remy's Ratatouille Adventure (~2:30 PM)</strong>
+                  Entering from Main Gate makes rope-dropping Remy tough; LL guarantees a smooth ride.
+                </div>
+                <div class="bp-item">
+                  <span class="bp-tag">Tier 2 #1 ("Early Burner")</span>
+                  <strong>Spaceship Earth (9:15–10:15 AM)</strong>
+                  Tap in immediately to unlock Tier 1 booking and grab <strong>Frozen Ever After</strong>!
+                </div>
+                <div class="bp-item">
+                  <span class="bp-tag">Tier 2 #2 (All 9)</span>
+                  <strong>Soarin' Across America (10:15–11:15 AM)</strong>
+                  Gentle flight simulator that all 9 guests can enjoy together.
+                </div>
+                <div class="bp-item">
+                  <span class="bp-tag">Optional Single Pass (5 Thrill Crew Only)</span>
+                  <strong>Guardians: Cosmic Rewind (~$14–$25/pp)</strong>
+                  Buy ONLY for the 5 Thrill Crew guests (saves ~$80–$100 vs. all 9).
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          bp.innerHTML = `
+            <div class="blueprint-box standby-theme">
+              <div class="blueprint-header">
+                <h3>Path B Core Strategy — Standby Only (No Paid Passes)</h3>
+                <span class="badge badge-emerald">$0 Paid Passes</span>
+              </div>
+              <p class="block-desc">
+                Saves <strong>~$300&ndash;$400+</strong> for 9 guests. Thrill Crew hits <strong>Guardians: Cosmic Rewind</strong> at 9:00 AM before midday peaks while Gentle Crew clears Front-of-Park walk-ons, then everyone enjoys Festival of the Arts and an evening dip at <strong>Remy's</strong>.
+              </p>
+            </div>
+          `;
+        }
+
+        renderTimeline('epcotTimeline', isLL ? epcotPathA : epcotPathB, isLL, state.epcotCrew);
+      }
+
+      // ==================== RENDER: READY-TO-PLAN SUB-TABS (SUN & THU) ====================
+      function renderReadyToPlanTabs() {
+        const isAK = state.sundayPark === 'ak';
+        document.getElementById('subtab-sun-label').textContent = isAK ? 'Animal Kingdom' : 'Hollywood Studios';
+
+        const sunPanel = document.getElementById('day-sun');
+        sunPanel.innerHTML = `
+          <div class="card placeholder-card">
+            <div class="placeholder-banner">
+              <div>
+                <span class="badge badge-blue">Sun, Jan 17 &bull; Park Day 1 (MLK Weekend)</span>
+                <h2>${isAK ? "Disney's Animal Kingdom" : "Disney's Hollywood Studios"}</h2>
+              </div>
+              <span class="badge badge-slate">Ready to Plan</span>
+            </div>
+            <div class="rationale-box">
+              <strong>Crowd &amp; Event Context:</strong> MLK Holiday Weekend + UCA/UDA College Nationals. ${
+                isAK
+                  ? 'Animal Kingdom absorbs holiday crowds best, has wide walking paths for 9 people, and closes earlier after travel day. Note: DinoLand U.S.A. / DINOSAUR are permanently closed.'
+                  : 'Hollywood Studios has heavier holiday wait times and more 2+2 split blocks; Lightning Lane Multi Pass is strongly recommended if chosen for Sunday.'
+              }
+            </div>
+            <div class="split-preview-grid" style="margin-top:14px;">
+              <div class="mini-box whole">
+                <span class="mini-box-label">Whole Group (All 9)</span>
+                ${isAK
+                  ? "Kilimanjaro Safaris, Na'vi River Journey, Festival of the Lion King, Finding Nemo show, animal trails."
+                  : "Mickey & Minnie's Runaway Railway, Toy Story Mania!, Alien Swirling Saucers (32\"), Frozen Sing-Along."}
+              </div>
+              <div class="mini-box thrill">
+                <span class="mini-box-label">Thrill Crew (53"&ndash;57")</span>
+                ${isAK
+                  ? "Avatar Flight of Passage (44\") & Expedition Everest (44\")."
+                  : "Rock 'n' Roller Coaster (48\"), Tower of Terror (40\"), Rise of the Resistance (40\"), Slinky Dog Dash (38\")."}
+              </div>
+              <div class="mini-box gentle">
+                <span class="mini-box-label">Gentle Crew (43")</span>
+                ${isAK
+                  ? "Affection Section petting zoo, Gorilla Falls / Maharajah Jungle Trek, Wilderness Explorers."
+                  : "Disney Jr. Play & Dance, Vacation Fun short, Toy Story Land snacks."}
+              </div>
+            </div>
+            <div class="open-q-box">
+              <strong>Open Question Before Building Sunday's Ride Plan:</strong>
+              Confirm whether both families prefer <strong>Animal Kingdom</strong> (more whole-group attractions, easier pace) or <strong>Hollywood Studios</strong> (Toy Story / Star Wars / Frozen, more 2+2 splits).
+            </div>
+            <div class="next-callout">
+              <div><strong>Ready to build!</strong> Ask to generate Sunday's Path A / Path B ride plan whenever you're ready.</div>
+              <button type="button" class="btn-outline no-print" data-top-tab="overview">Back to Overview</button>
+            </div>
+          </div>
+        `;
+
+        const thuPanel = document.getElementById('day-thu');
+        thuPanel.innerHTML = `
+          <div class="card placeholder-card">
+            <div class="placeholder-banner">
+              <div>
+                <span class="badge badge-blue">Thu, Jan 21 &bull; Park Day 4 (Low Midweek Crowds)</span>
+                <h2>Universal Studios Florida</h2>
+              </div>
+              <span class="badge badge-slate">Ready to Plan</span>
+            </div>
+            <div class="rationale-box">
+              <strong>Crowd &amp; Event Context:</strong> Low midweek January crowds and completely clear of Friday's <em>Rock the Universe</em> early closure and youth-group surge.
+            </div>
+            <div class="split-preview-grid" style="margin-top:14px;">
+              <div class="mini-box whole">
+                <span class="mini-box-label">Whole Group (All 9)</span>
+                DreamWorks Land, Minion Land (Minion Blast, Despicable Me stationary seats), E.T. Adventure (34"), Kang &amp; Kodos, Diagon Alley.
+              </div>
+              <div class="mini-box thrill">
+                <span class="mini-box-label">Thrill Crew (53"&ndash;57")</span>
+                Revenge of the Mummy (48"), Escape from Gringotts (42"), TRANSFORMERS (40"), The Simpsons (40"), MEN IN BLACK (42").
+              </div>
+              <div class="mini-box gentle">
+                <span class="mini-box-label">Gentle Crew (43" &bull; Companion Required &lt;48")</span>
+                DreamWorks interactive play zones, Trolls Trollercoaster (mild 36"), Animal Actors on Location!.
+              </div>
+            </div>
+            <div class="open-q-box">
+              <strong>Open Question Before Building Thursday's Ride Plan:</strong>
+              Confirm ticket type: <strong>Universal Studios Florida Only</strong>, <strong>Park-to-Park</strong> (adds Islands of Adventure, Hogwarts Express &amp; Seuss Landing), or <strong>Epic Universe</strong> (Super Nintendo World &amp; Isle of Berk).
+            </div>
+            <div class="next-callout">
+              <div><strong>Ready to build!</strong> Ask to generate Thursday's Universal ride plan whenever you're ready.</div>
+              <button type="button" class="btn-outline no-print" data-top-tab="overview">Back to Overview</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // ==================== NAVIGATION HELPERS ====================
+      function setTopTab(tab) {
+        state.topTab = tab;
+        document.getElementById('tab-overview').classList.toggle('hidden', tab !== 'overview');
+        document.getElementById('tab-per-day').classList.toggle('hidden', tab !== 'per-day');
+
+        document.querySelectorAll('[data-top-tab]').forEach(btn => {
+          if (btn.classList.contains('primary-tab-btn')) {
+            const active = btn.getAttribute('data-top-tab') === tab;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setDayTab(dayKey) {
+        state.dayTab = dayKey;
+        document.querySelectorAll('[data-day-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-day-tab') === dayKey);
+        });
+        ['sun', 'tue', 'wed', 'thu'].forEach(k => {
+          const panel = document.getElementById('day-' + k);
+          if (panel) panel.classList.toggle('hidden', k !== dayKey);
+        });
+      }
+
+      function setSundayPark(park) {
+        state.sundayPark = park;
+
+        document.querySelectorAll('[data-sunday-park]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-sunday-park') === park);
+        });
+
+        document.querySelectorAll('input[name="sundayPark"]').forEach(r => {
+          r.checked = r.value === park;
+        });
+
+        document.querySelectorAll('[data-radio-card^="sunday-"]').forEach(card => {
+          card.classList.toggle('selected', card.getAttribute('data-radio-card') === 'sunday-' + park);
+        });
+
+        renderSchedule();
+        renderRadar();
+        renderReadyToPlanTabs();
+      }
+
+      function copyWorkingPreferences() {
+        const sunLabel = state.sundayPark === 'ak' ? "Disney's Animal Kingdom" : "Disney's Hollywood Studios";
+        const uniMap = {
+          usf: 'Universal Studios Florida Only',
+          p2p: 'Park-to-Park (USF + Islands of Adventure)',
+          epic: 'Universal Epic Universe'
+        };
+        const lineMap = {
+          'll-rope': 'Lightning Lane Multi Pass + Rope Drop',
+          'standby-rope': 'Standby Only + Rope Drop',
+          relaxed: 'Relaxed Start (LLMP Recommended)'
+        };
+
+        const summary = [
+          'Orlando 2027 Working Preferences (Jan 16–23, 2027 | 9 Guests)',
+          '• Sunday, Jan 17 Park: ' + sunLabel,
+          '• Thursday, Jan 21 Universal Ticket: ' + uniMap[state.uniTicket],
+          '• Line Strategy & Morning Pace: ' + lineMap[state.lineStrategy]
+        ].join('\n');
+
+        const textarea = document.createElement('textarea');
+        textarea.value = summary;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Fallback ignored if restricted
+        }
+        document.body.removeChild(textarea);
+
+        const fb = document.getElementById('copyFeedback');
+        fb.classList.add('visible');
+        setTimeout(() => fb.classList.remove('visible'), 2800);
+      }
+
+      // ==================== SINGLE DOMCONTENTLOADED LISTENER ====================
+      document.addEventListener('DOMContentLoaded', function () {
+        // Initial Render
+        renderSchedule();
+        renderRadar();
+        renderMK();
+        renderEpcot();
+        renderReadyToPlanTabs();
+
+        // Delegated Click Handler for ALL interactive buttons
+        document.addEventListener('click', function (e) {
+          const target = e.target.closest('button');
+          if (!target) return;
+
+          // 1. Top-level tabs (Overview / Per Day)
+          if (target.hasAttribute('data-top-tab')) {
+            setTopTab(target.getAttribute('data-top-tab'));
+            return;
+          }
+
+          // 2. Quick-Jump buttons (switch to Per Day + select specific day + scroll top)
+          if (target.hasAttribute('data-jump-day')) {
+            setDayTab(target.getAttribute('data-jump-day'));
+            setTopTab('per-day');
+            return;
+          }
+
+          // 3. Per Day sub-tabs (Sun / Tue / Wed / Thu)
+          if (target.hasAttribute('data-day-tab')) {
+            setDayTab(target.getAttribute('data-day-tab'));
+            return;
+          }
+
+          // 4. Print button
+          if (target.id === 'printBtnNav') {
+            window.print();
+            return;
+          }
+
+          // 5. Collapsible Party Drawer
+          if (target.id === 'partyDrawerBtn') {
+            state.partyDrawerOpen = !state.partyDrawerOpen;
+            document.getElementById('partyDrawerBody').classList.toggle('hidden', !state.partyDrawerOpen);
+            document.getElementById('partyDrawerChevron').classList.toggle('open', state.partyDrawerOpen);
+            target.setAttribute('aria-expanded', String(state.partyDrawerOpen));
+            return;
+          }
+
+          // 6. Live Sunday Park Toggle
+          if (target.hasAttribute('data-sunday-park')) {
+            setSundayPark(target.getAttribute('data-sunday-park'));
+            return;
+          }
+
+          // 7. Schedule Day Filters
+          if (target.hasAttribute('data-day-filter')) {
+            state.dayFilter = target.getAttribute('data-day-filter');
+            document.querySelectorAll('[data-day-filter]').forEach(b => {
+              b.classList.toggle('active', b.getAttribute('data-day-filter') === state.dayFilter);
+            });
+            renderSchedule();
+            return;
+          }
+
+          // 8. Expand / Collapse All Schedule Days
+          if (target.id === 'expandAllDaysBtn') {
+            state.expandedDays = new Set(getScheduleData().map(d => d.id));
+            renderSchedule();
+            return;
+          }
+          if (target.id === 'collapseAllDaysBtn') {
+            state.expandedDays = new Set();
+            renderSchedule();
+            return;
+          }
+
+          // 9. Individual Schedule Day Accordion Toggle
+          if (target.hasAttribute('data-toggle-day')) {
+            const id = target.getAttribute('data-toggle-day');
+            if (state.expandedDays.has(id)) state.expandedDays.delete(id);
+            else state.expandedDays.add(id);
+            renderSchedule();
+            return;
+          }
+
+          // 10. Copy Working Preferences
+          if (target.id === 'copyPrefsBtn') {
+            copyWorkingPreferences();
+            return;
+          }
+
+          // 11. Magic Kingdom Path & Crew Filters
+          if (target.hasAttribute('data-mk-path')) {
+            state.mkPath = target.getAttribute('data-mk-path');
+            renderMK();
+            return;
+          }
+          if (target.hasAttribute('data-mk-crew')) {
+            state.mkCrew = target.getAttribute('data-mk-crew');
+            renderMK();
+            return;
+          }
+
+          // 12. EPCOT Path & Crew Filters
+          if (target.hasAttribute('data-epcot-path')) {
+            state.epcotPath = target.getAttribute('data-epcot-path');
+            renderEpcot();
+            return;
+          }
+          if (target.hasAttribute('data-epcot-crew')) {
+            state.epcotCrew = target.getAttribute('data-epcot-crew');
+            renderEpcot();
+            return;
+          }
+        });
+
+        // Delegated Change Handler for Open Decisions Sandbox Radio Inputs
+        document.addEventListener('change', function (e) {
+          const input = e.target;
+          if (!input || input.type !== 'radio') return;
+
+          if (input.name === 'sundayPark') {
+            setSundayPark(input.value);
+          } else if (input.name === 'uniTicket') {
+            state.uniTicket = input.value;
+            document.querySelectorAll('[data-radio-card^="uni-"]').forEach(card => {
+              card.classList.toggle('selected', card.getAttribute('data-radio-card') === 'uni-' + input.value);
+            });
+          } else if (input.name === 'lineStrategy') {
+            state.lineStrategy = input.value;
+            document.querySelectorAll('[data-radio-card^="line-"]').forEach(card => {
+              card.classList.toggle('selected', card.getAttribute('data-radio-card') === 'line-' + input.value);
+            });
+          }
+        });
       });
-      renderSchedule();
-    }
-
-    function toggleDay(id) {
-      if (state.expandedDays.has(id)) {
-        state.expandedDays.delete(id);
-      } else {
-        state.expandedDays.add(id);
-      }
-      renderSchedule();
-    }
-
-    function toggleAllDays() {
-      const allIds = getScheduleData().map(d => d.id);
-      state.allExpanded = !state.allExpanded;
-      if (state.allExpanded) {
-        allIds.forEach(id => state.expandedDays.add(id));
-        document.getElementById('toggleAllBtn').textContent = 'Collapse All Days';
-      } else {
-        state.expandedDays.clear();
-        document.getElementById('toggleAllBtn').textContent = 'Expand All Days';
-      }
-      renderSchedule();
-    }
-
-    function togglePartyDrawer() {
-      state.partyDrawerOpen = !state.partyDrawerOpen;
-      const content = document.getElementById('partyDrawerContent');
-      const chevron = document.getElementById('partyChevron');
-      const btn = document.getElementById('partyDrawerBtn');
-      if (state.partyDrawerOpen) {
-        content.classList.remove('hidden');
-        chevron.classList.add('rotate-180');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        content.classList.add('hidden');
-        chevron.classList.remove('rotate-180');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    function setSundayPark(park) {
-      state.sundayPark = park;
-      renderSchedule();
-      renderRadar();
-      renderSandbox();
-    }
-
-    function setUniversalScope(scope) {
-      state.universalScope = scope;
-      renderSandbox();
-    }
-
-    function setLineStrategy(strategy) {
-      state.lineStrategy = strategy;
-      renderSandbox();
-    }
-
-    function setMorningPace(pace) {
-      state.morningPace = pace;
-      renderSandbox();
-    }
-
-    // Copy Preferences to Clipboard (iFrame-safe)
-    function copyPreferences() {
-      const text = document.getElementById('preferencesSummaryText').innerText;
-      const textarea = document.createElement('textarea');
-      textarea.value = `Orlando Jan 16–23, 2027 Working Preferences:\n${text}`;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Working preferences copied to clipboard!');
-      } catch (err) {
-        showToast('Could not copy automatically. Please select and copy the text.');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // Toast Helper
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'toast-enter bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-teal-400/40 flex items-center gap-2';
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-teal-400"></span><span>${message}</span>`;
-      container.innerHTML = '';
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 2600);
-    }
-
-    // Initial Render
-    document.addEventListener('DOMContentLoaded', () => {
-      renderSchedule();
-      renderRadar();
-      renderSandbox();
-    });
+    })();
   </script>
 </body>
 </html>
